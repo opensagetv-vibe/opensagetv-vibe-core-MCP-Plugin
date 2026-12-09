@@ -27,17 +27,20 @@ final class ControlService {
                     "DVD Next Chapter", "DVD Prev Chapter",
                     "DVD Audio Change", "DVD Subtitle Change", "DVD Subtitle Toggle", "DVD Angle Change")));
     private static final List<String> ACTIONS = Collections.unmodifiableList(Arrays.asList(
-            "capabilities", "server.activity", "ui.list", "ui.state", "ui.command",
+            "capabilities", "server.activity", "setup.xmltv", "setup.recording_directory", "setup.capture_input", "guide.current", "recording.test", "ui.list", "ui.state", "ui.command",
             "media.resolve_exact_path", "media.watch", "media.seek", "media.control",
             "media.clear_watched", "channel.tune", "captions.get", "captions.set", "captions.trace",
             "library.add_import_path", "library.remove_import_path", "library.scan", "diagnostics.snapshot", "diagnostics.threads",
             "plugin.config_get", "plugin.config_set", "plugin.lifecycle", "plugin.dvd_fail_process",
-            "plugin.commission_available", "plugin.commission_install", "plugin.bitrate_test", "plugin.adaptive_test",
+            "plugin.commission_available", "plugin.commission_install", "plugin.bitrate_test", "plugin.adaptive_test", "plugin.hardware_test",
+            "plugin.catalog", "plugin.inspect", "plugin.install", "plugin.install_status",
             "companion.config_get", "companion.config_set", "companion.dvd_hook", "companion.ts_hook",
             "companion.dvd_intent", "companion.dvd_bookmark", "companion.metadata_review", "companion.metadata_get",
             "companion.available", "companion.status", "companion.install"));
     private final PluginCaptionSettings pluginCaptionSettings=new PluginCaptionSettings(
             (name,arguments) -> api(name,arguments));
+    private final SetupCommissioner setupCommissioner = new SetupCommissioner((name, arguments) -> api(name, arguments));
+    private final GuideRecordingCommissioner guideCommissioner = new GuideRecordingCommissioner((name, arguments) -> api(name, arguments));
     private final CompanionSettings companionSettings = new CompanionSettings(new CompanionSettings.Api() {
         public Object global(String name, Object... arguments) { return api(name, arguments); }
         public Object ui(String context, String name, Object... arguments) {
@@ -58,6 +61,10 @@ final class ControlService {
         }
     });
     private volatile long mediaPathIndexTime;
+    private final PluginInstaller pluginInstaller = new PluginInstaller(new CompanionSettings.Api() {
+        public Object global(String name,Object... arguments){return api(name,arguments);}
+        public Object ui(String context,String name,Object... arguments){return apiUI(context,name,arguments);}
+    });
     private final PluginLifecycle pluginLifecycle = new PluginLifecycle(new CompanionSettings.Api() {
         public Object global(String name, Object... arguments) { return api(name, arguments); }
         public Object ui(String context, String name, Object... arguments) { return apiUI(context, name, arguments); }
@@ -69,6 +76,14 @@ final class ControlService {
         Map<String, Object> result;
         if ("capabilities".equals(action)) result = capabilities();
         else if ("server.activity".equals(action)) result = serverActivity();
+        else if ("setup.xmltv".equals(action)) result = setupCommissioner.xmltv(request);
+        else if ("setup.recording_directory".equals(action)) result = setupCommissioner.recordingDirectory(request);
+        else if ("setup.capture_input".equals(action)) result = setupCommissioner.captureInput(request);
+        else if ("guide.current".equals(action)) result = guideCommissioner.guide(
+                Integer.parseInt(request.containsKey("offset") ? request.get("offset") : "0"),
+                Integer.parseInt(request.containsKey("limit") ? request.get("limit") : "25"));
+        else if ("recording.test".equals(action)) result = guideCommissioner.recording(request);
+        else if ("plugin.hardware_test".equals(action)) result = pluginCaptionSettings.hardwareTest(request);
         else if ("diagnostics.threads".equals(action)) result = JvmThreadSnapshot.capture();
         else if ("ui.list".equals(action)) result = uiList();
         else if ("ui.state".equals(action)) result = uiState(context(request));
@@ -90,6 +105,16 @@ final class ControlService {
                 required(request,"operation"),request.get("session_id"),request.get("expected_revision"),
                 request.get("target_kbps"),request.get("lease_seconds"),bool(request,"confirm",false)));
         }
+        else if("plugin.catalog".equals(action)) result=pluginInstaller.catalog(
+            request.containsKey("query")?request.get("query"):"",
+            Integer.parseInt(request.containsKey("offset")?request.get("offset"):"0"),
+            Integer.parseInt(request.containsKey("limit")?request.get("limit"):"50"),bool(request,"refresh",false));
+        else if("plugin.inspect".equals(action)) result=pluginInstaller.inspect(required(request,"plugin_id"),
+            request.containsKey("context")?request.get("context"):"",bool(request,"refresh",false));
+        else if("plugin.install".equals(action)) result=pluginInstaller.start(required(request,"plugin_id"),
+            required(request,"expected_version"),required(request,"catalog_checkpoint"),
+            request.containsKey("context")?request.get("context"):"",bool(request,"activate",true),bool(request,"confirm",false));
+        else if("plugin.install_status".equals(action)) result=pluginInstaller.status(required(request,"job_id"));
         else if("plugin.bitrate_test".equals(action)){
             result=map();result.put("status",pluginCaptionSettings.bitrateTest(
                 required(request,"plugin_id"),bool(request,"start",false),bool(request,"confirm",false)));
@@ -233,6 +258,12 @@ final class ControlService {
         }
         Object media = apiUI(context, "GetCurrentMediaFile");
         if (media != null) out.put("media", mediaInfo(media));
+        // These public APIs also expose stock TS audio choices. Do not limit
+        // inventory evidence to IsCurrentMediaFileDVD or infer a source track
+        // from the single transcoded output decoder. Testing only, no writes.
+        try { out.put("audioTracks", AudioLanguageState.describe(
+                apiUI(context,"GetDVDAvailableLanguages"),apiUI(context,"GetDVDCurrentLanguage"))); }
+        catch(RuntimeException unavailable) { out.put("audioTracks",AudioLanguageState.describe(null,null)); }
         out.put("mediaTimeMs", number(apiUI(context, "GetMediaTime")));
         out.put("rawMediaTimeMs", safeNumber(context, "GetRawMediaTime"));
         out.put("durationMs", number(apiUI(context, "GetMediaDuration")));

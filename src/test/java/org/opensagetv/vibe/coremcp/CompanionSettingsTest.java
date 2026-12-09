@@ -11,12 +11,13 @@ public final class CompanionSettingsTest {
         final Map<String, String> players = new HashMap<String, String>();
         final Map<String, String> tsPlayers = new HashMap<String, String>();
         final Map<String, String> captionPlayers = new HashMap<String, String>();
-        boolean available = true, refuse, duplicate, missingOption, pluginDisabled;
+        boolean available = true, refuse, duplicate, missingOption, pluginDisabled, audioOption;
         int writes;
         String importedTitle="Before";
         String bookmark="";
-        Api() { settings.put("enabled", "false"); settings.put("reload.recovery", "false"); settings.put("diagnostics.enabled", "false"); settings.put("video.restart_fix", "false"); settings.put("video.caption_bridge", "false"); settings.put("dvd.owned_navigation", "false"); }
+        Api() { settings.put("enabled", "false"); settings.put("reload.recovery", "false"); settings.put("diagnostics.enabled", "false"); settings.put("diagnostics.server_capture", "false"); settings.put("video.restart_fix", "false"); settings.put("video.caption_bridge", "false"); settings.put("dvd.owned_navigation", "false"); }
         public Object global(String name, Object... args) {
+            if(name.equals("GetPluginConfigSettings")&&audioOption)return new String[]{"enabled","video.audio_selection"};
             if(name.equals("GetServerProperty")) {
                 check(args.length==2 && args[0].equals("vibe/client_extension/owned_bookmark/NDQ0NTU2MzAzMDMx")
                         && args[1].equals(""),"fixed selected UI bookmark key only");
@@ -33,7 +34,7 @@ public final class CompanionSettingsTest {
             check(args[0] == plugin, "typed installed plugin only");
             if (name.equals("IsPluginEnabled")) return !pluginDisabled;
             if (name.equals("GetPluginConfigSettings")) return missingOption
-                    ? new String[]{"enabled"} : new String[]{"enabled", "reload.recovery", "trace.dvd", "dvd.tv_skip_keys", "diagnostics.enabled", "video.restart_fix", "video.caption_bridge", "video.state_bridge", "dvd.client_controls", "dvd.owned_navigation", "dvd.owned_mode", "dvd.skip_menus", "dvd.skip_previews", "action.dvd_save_resume", "action.dvd_resume", "action.dvd_beginning", "action.dvd_clear_resume", "action.metadata_preview"};
+                    ? new String[]{"enabled"} : new String[]{"enabled", "reload.recovery", "trace.dvd", "dvd.tv_skip_keys", "diagnostics.enabled", "diagnostics.server_capture", "video.restart_fix", "video.caption_bridge", "video.state_bridge", "dvd.client_controls", "dvd.owned_navigation", "dvd.owned_mode", "dvd.skip_menus", "dvd.skip_previews", "action.dvd_save_resume", "action.dvd_resume", "action.dvd_beginning", "action.dvd_clear_resume", "action.metadata_preview"};
             if (name.equals("GetPluginConfigValue")) return settings.get(args[1]);
             if (name.equals("SetPluginConfigValue")) {
                 writes++; if (refuse) return "refused";
@@ -63,6 +64,19 @@ public final class CompanionSettingsTest {
     }
     public static void main(String[] args) {
         Api api = new Api(); CompanionSettings service = new CompanionSettings(api);
+        rejects(()->service.get("video.audio_selection")); // old plugin, no option
+        api.audioOption=true;api.settings.put("video.audio_selection","false");
+        service.set("video.audio_selection","false","true",true);
+        check("true".equals(api.settings.get("video.audio_selection")),"bounded audio enable");
+        rejects(()->service.tsHook(UI,"",true,true)); // plugin feature disabled
+        service.set("enabled","false","true",true);
+        service.tsHook(UI,"",true,true); // audio-only plugin, no restart option
+        check(CompanionSettings.TS_PLAYER.equals(api.tsPlayers.get(UI)),"audio-only TS hook allowed without unrelated restart fix");
+        service.tsHook(UI,CompanionSettings.TS_PLAYER,false,true);
+        service.set("enabled","true","false",true);
+        rejects(()->service.set("video.audio_selection","false","false",true));
+        rejects(()->service.set("video.audio_selection","true","false",false));
+        service.set("video.audio_selection","true","false",true);api.audioOption=false;
         check(Boolean.FALSE.equals(service.dvdBookmark(UI).get("present")),"absent checkpoint");
         int writesBefore=api.writes;
         api.bookmark="cHJpdmF0ZS1kaXNj:2:12345";
@@ -119,6 +133,11 @@ public final class CompanionSettingsTest {
         service.set("diagnostics.enabled", "false", "true", true);
         rejects(() -> service.set("diagnostics.enabled", "false", "false", true));
         service.set("diagnostics.enabled", "true", "false", true);
+        check(service.get("diagnostics.server_capture").equals("false"), "paired evidence defaults off");
+        rejects(() -> service.set("diagnostics.server_capture", "false", "true", false));
+        service.set("diagnostics.server_capture", "false", "true", true);
+        rejects(() -> service.set("diagnostics.server_capture", "false", "false", true));
+        service.set("diagnostics.server_capture", "true", "false", true);
         rejects(() -> service.get("diagnostics.port"));
         api.writes = 0;
         rejects(() -> CompanionSettings.enabledValue("arbitrary"));

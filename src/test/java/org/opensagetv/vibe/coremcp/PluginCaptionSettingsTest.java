@@ -7,12 +7,21 @@ public final class PluginCaptionSettingsTest {
         String value="false";
         boolean enabled=true, available=true, refuse;
         int writes;
+        boolean busy;
+        final java.util.Map<String,String> hardware=new java.util.LinkedHashMap<>();
+        Api(){hardware.put("general.enabled","true");hardware.put("hardware.backend","auto");hardware.put("hardware.linux_render_device","/dev/dri/renderD128");
+            hardware.put("hardware.hardware_decode","false");hardware.put("hardware.direct_hardware_decode","true");hardware.put("hardware.active_file_hardware_decode","false");hardware.put("filters.deinterlace","auto");}
         public Object call(String name,Object... args) {
+            if(name.equals("GetCurrentlyRecordingMediaFiles")||name.equals("GetUIContextNames")||name.equals("GetConnectedClients"))return busy?new Object[]{"busy"}:new Object[0];
             if (name.equals("GetInstalledPlugins")) return available ? new Object[]{plugin} : new Object[0];
             if (name.equals("GetPluginIdentifier")) return "SageTVFFmpegPluginLinux";
             check(args[0]==plugin,"typed installed object only");
             if (name.equals("IsPluginEnabled")) return enabled;
-            if (name.equals("GetPluginConfigSettings")) return new String[]{PluginCaptionSettings.SETTING,PluginCaptionSettings.RATE_SETTING,"action.runBitrateTest","runtimeBitrateTest.status","adaptiveTest.sessions","action.adaptiveTest"};
+            if (name.equals("GetPluginConfigSettings")) return new String[]{PluginCaptionSettings.SETTING,PluginCaptionSettings.RATE_SETTING,"action.runBitrateTest","runtimeBitrateTest.status","adaptiveTest.sessions","action.adaptiveTest","general.enabled","hardware.backend","hardware.hardware_decode","hardware.direct_hardware_decode","hardware.active_file_hardware_decode","hardware.linux_render_device","filters.deinterlace"};
+            if(hardware.containsKey(args[1])) {
+                if(name.equals("GetPluginConfigValue"))return hardware.get(args[1]);
+                if(name.equals("SetPluginConfigValue")){writes++;hardware.put((String)args[1],(String)args[2]);return null;}
+            }
             if(args[1].equals("adaptiveTest.sessions"))return "[]";
             if(args[1].equals("action.adaptiveTest")){writes++;return refuse?"refused":null;}
             if(args[1].equals("runtimeBitrateTest.status"))return "Not run";
@@ -69,6 +78,26 @@ public final class PluginCaptionSettingsTest {
         settings.adaptiveTest(id,"clear",handle,"1",null,null,true);
         check(api.writes==before+2,"fixed override and clear only");
         api.refuse=true;rejected(()->settings.adaptiveTest(id,"override",handle,"2","2000","120",true));
+        api.refuse=false;before=api.writes;
+        check(settings.get(id,"hardware.backend").equals("auto"),"fixed hardware read");
+        rejected(()->settings.set(id,"hardware.backend","auto","shell",true));
+        api.busy=true;rejected(()->settings.set(id,"hardware.backend","auto","nvenc",true));api.busy=false;
+        rejected(()->settings.set(id,"filters.deinterlace","auto","yadif arbitrary",true));
+        check(api.writes==before,"hardware enum/busy refusals never write");
+        check(settings.set(id,"hardware.backend","auto","nvenc",true).equals("nvenc"),"hardware CAS and readback");
+        check(settings.set(id,"hardware.backend","nvenc","auto",true).equals("auto"),"hardware restoration");
+        check(settings.set(id,"hardware.hardware_decode","false","true",true).equals("true"),"GPU decode bounded Boolean");
+        check(settings.set(id,"hardware.direct_hardware_decode","true","false",true).equals("false"),"Owned GPU decode bounded Boolean");
+        check(settings.set(id,"hardware.direct_hardware_decode","false","true",true).equals("true"),"Owned GPU decode restoration");
+        check(settings.set(id,"hardware.linux_render_device","/dev/dri/renderD128","/dev/dri/renderD129",true).equals("/dev/dri/renderD129"),"render-node CAS readback");
+        before=api.writes;
+        for(String invalid:new String[]{"/dev/sda","/dev/dri/../sda","/dev/dri/renderD127","/dev/dri/renderD256","/dev/dri/renderD129\n","/dev/dri/renderD129;id"})
+            rejected(()->settings.set(id,"hardware.linux_render_device","/dev/dri/renderD129",invalid,true));
+        rejected(()->settings.set(id,"hardware.linux_render_device","/dev/dri/renderD128","/dev/dri/renderD128",true));
+        rejected(()->settings.get("sagetvffmpegpluginwinx64","hardware.linux_render_device"));
+        api.busy=true;rejected(()->settings.set(id,"hardware.linux_render_device","/dev/dri/renderD129","/dev/dri/renderD128",true));api.busy=false;
+        check(api.writes==before,"invalid/stale/busy render changes never write");
+        check(settings.set(id,"hardware.linux_render_device","/dev/dri/renderD129","/dev/dri/renderD128",true).equals("/dev/dri/renderD128"),"render-node restoration");
         System.out.println("PASS: typed installed plugin Boolean scope/confirm/expected/readback/restore");
     }
 }

@@ -1,5 +1,101 @@
 # Changelog
 
+## 0.1.29 beta release preparation (2026-12-09)
+
+- Publish bounded general plugin-manager, setup/guide/recording, hardware-test,
+  source-audio and Linux render-node controls with explicit confirmations,
+  checkpoints, activity guards and no ambiguous operation replay.
+- Revalidated Java8 stock-JAR compile, Java/Python unit tests and packages.
+  MCP stays optional for normal playback; no arbitrary Core/API/shell proxy.
+
+## 0.1.29 development — bounded Linux render-node control
+
+- Add only hardware.linux_render_device to the existing installed-plugin,
+  Linux-only confirm/CAS/idle/readback setting route. Accept canonical DRM
+  render128..255, reject traversal/arbitrary paths/Windows. No shell, generic
+  INI access or automatic mutation retry. Physical stock225 proof is tracked
+  by MCP-GPU-DEVICE-001: actual stock225 loaded29/FFmpeg41,128/129 CAS round-trip,
+  stale/unconfirmed/invalid/Windows refusal and unchanged stock20 pass. Native
+  GPU output/client qualification remains with the separate parent task.
+
+## Unreleased0.1.28
+
+- Add a fixed asynchronous installed-plugin Hardware Test with exact version,
+  confirmation/request-ID/idle/one-job/no-replay and bounded result guards.
+  Manager1600/JAR51ec2f80, stock-JAR12Java/23Python/package and actual diagnostic/
+  duplicate/negative controls pass. MCP-HW-001 scoped complete; failing GPU
+  stages remain failures, not inferred certification.
+
+- Add bounded XMLTV, recording-directory and discovered capture-lineup MCP
+  setup controls using supported public stock APIs. Confirmation, exact
+  configuration checkpoints, independent idle guards and readback are required.
+- Add bounded current guide, opaque owned current-recording custody and typed
+  fixed hardware CAS controls. No arbitrary cancellation, INI/API/shell proxy
+  or normal-playback dependency.
+- Stock-JAR Java8 compatibility,11Java/22Python and packaging pass. Actual
+  stock226 manager1500/JAR160ba793 verifies provider/storage/capture/guide,
+  owned recording start-stop, hardware CAS/refusals/restoration and stock20.
+  MCP-SETUP-001 scoped complete; parent GPU/client work remains, no publication.
+
+## MCP-AUDIO-002 development (2026-12-02 UTC)
+
+- Correct the existing TS-hook commissioning guard for an enabled source-audio
+  option without requiring the unrelated restart feature. Old/missing options,
+  exact UI, confirmation, expected state and third-party protections remain.
+- Stock-JAR9Java/18Python and normal-manager131032 stock232 byte verification
+  pass; actual Non-Pro audio-only consumer/disabled fallback/restoration and
+  final stock232 activity0/protected20 pass. Scoped MCP-AUDIO-002 complete;
+  Core remains unchanged, no Pro175 deployment or publication.
+
+## MCP-AUDIO-001 development (2026-12-02 UTC)
+
+- Add the fixed optional companion audio-selection Boolean checkpoint.
+- Extend read-only ui.state with bounded public source audio labels/current
+  language, including TS. Reject invalid/oversized and ambiguous ordinals.
+  No generic API/property proxy, player mutation or normal-playback dependency.
+- Stock-JAR9Java/18Python and runtime081800 public inventory/CAS/readback pass
+  actual Non-Pro AUDIO-008 select/seek/new-source/disabled-fallback/restoration.
+  The documented missing-bridge bootstrap preserves UNKNOWN immediate activity.
+
+## 0.1.27 development - file-only activation reporting (2026-12-01 UTC)
+
+- Consult public CanPluginBeDisabled before enable/readback. Standard plugins
+  with no implementation class (such as Web WAR packages) install without
+  falsely reporting failure; do not fabricate enabled=true. Java/STVI guards
+  remain. Stock-JAR8Java/18Python and actual stock232 file-only job pass.
+- Runtime27/JAR3bf54893 loaded through manager with protected stock20 unchanged;
+  bootstrap UNKNOWN self-upgrade activity is recorded separately. No publication.
+
+## 0.1.26 development - full stock catalog identifiers (2026-11-28 UTC)
+
+- Actual stock catalog qualification found legitimate space-containing IDs
+  (R5000 Tuning Mod and Comcast logo pack). Support these in catalog inspection,
+  installation and MCP validation; retain control/path-character restrictions.
+- Candidate25 is installed on stock232; qualify26 through its new direct
+  installer, not another STV-navigation bootstrap. Qualification now passes:
+  runtime26/JAR942fadf8, actual358-entry catalog, local FFmpeg/repository library
+  install/status/duplicate/refusal/readback gates,20 protected hashes and final
+  idle/original site policy. Eight Java/eighteen Python/source/package pass.
+  No publication or all-third-party runtime certification.
+
+## 0.1.25 development - general plugin commissioning (2026-11-28 UTC)
+
+- Add authenticated catalog search/inspection and asynchronous install/status
+  for any compatible repository or registered local-catalog plugin, all six
+  stock types. Use only public SageTV plugin APIs; no installed-state writes.
+- Require exact metadata checkpoint/version, confirmation and independent
+  recording/client guards. Isolate STVI activation to its selected UI.
+- Duplicate requests return the same job. Pending restart is reported rather
+  than executed; package downloads no longer require a long blocking MCP call.
+- No publication or normal playback MCP dependency.
+
+## 0.1.24 development - paired diagnostic commissioning (2026-11-27)
+
+- Allow only the fixed diagnostics.server_capture Boolean through existing
+  companion configuration controls, preserving confirmation/CAS/readback and
+  installed-plugin capability checks. No arbitrary settings or new endpoint.
+- Normal client uploads and paired server capture do not require MCP.
+
 ## 0.1.23 release preparation - 2026-11-26
 
 - Explicit user approval for the qualified bounded diagnostic/thread/plugin

@@ -1,5 +1,156 @@
 # Handoff
 
+## MCP-GPU-DEVICE-001 complete2026-12-08
+
+Normal-manager29/JAR87a332b2 and FFmpeg41/23e5ec50 load on unmodified stock225.
+Canonical render-node CAS/readback/round-trip/negative gates pass, final129;
+12 Java/24 Python/package and original20/installed-release20 protection pass.
+See artifacts/results/MCP-GPU-DEVICE-001/RESULT.md. Known self-update listener
+stop uses original saved job plus exact staged rename/bytes and dedicated225
+bootstrap authority; UI remains UNKNOWN until post-start observations. No
+reinstall replay or normal playback dependency. Parent native AMD gates active.
+
+## Current2026-12-06 - fixed owned-decode control
+
+Normal manager1700/JAR07257ec2 adds only typed fixed
+hardware.direct_hardware_decode to the existing idle/confirm/expected/readback
+setting allowlist. Stock-JAR12Java/23Python/package pass. Bootstrap155644Z
+inspects exact job540cbd89 (no install replay), preserves pre-MCP UI UNKNOWN,
+independent public idle and stock20/post0/0/0; exact installed bytes verify.
+Actual true-to-false readback passes for MIM-WSL-003; parent must restore true
+after fallback qualification. Standard provider owns its public setting/INI;
+no arbitrary property, shell, Core change or playback dependency is introduced.
+
+## Current2026-12-06 - MCP-HW-001 scoped COMPLETE
+
+User requests most commissioning in MCP. Bounded async fixed installed-plugin
+Hardware Test now requires exact version/confirmation/request ID/independent
+idle and returns an opaque polled job; duplicate starts never replay, unknown
+after restart refuses, concurrent hardware writes refuse. No shell/argv/API
+proxy. Stock-JAR12Java/23Python/package PASS. Normal manager1600/JAR51ec2f80
+loads under standing226 bootstrap authority, immediate MCP UI count UNKNOWN,
+independent public observations/protected20 and post0/0/0 verified. Actual
+baseline and WSL overlay diagnostics/duplicate receipts pass; NVENC stages pass,
+VAAPI MPEG-2 stages fail honestly. Physical unconfirmed/stale/unknown refusals
+pass. Compact results/MCP-HW-001/RESULT.md owns exact scope. STOCK-011 still
+owns actual VAAPI output/client qualification and overlay restoration; do not
+call diagnostic completion full GPU PASS. No publication or normal dependency.
+
+## Current2026-12-06 - MCP-SETUP-001 scoped COMPLETE
+
+User explicitly requests SageTV MCP, not screenshot/STV navigation, for the
+remaining STOCK-011 commissioning. Development0.1.28 adds bounded provider
+Save, recording-directory replacement and exact discovered capture-lineup
+configure/release via public APIs. Confirmation/state-checkpoint/independent
+idle/readback and missing/unknown/refusal guards apply; no arbitrary API,
+property or shell proxy. Follow-up adds current-guide pagination, opaque owned
+current-recording start/status/stop and fixed hardware-setting CAS controls.
+Stock-JAR11Java/22Python/package pass in unified dev.
+Initial build lacked explicit stock-JAR environment and failed before compile;
+corrected invocation uses verified sibling FFmpeg .deps/stock/Sage.jar.
+
+Normal manager job42ffaa2283f94d9d81127561e4302f90 on stock226 accepted
+0.1.28.20261206.1435; old listener stopped before terminal polling, never
+resubmitted. Package9572164c/JAR91944ea4, reviewed local catalogb476b7fa;
+stock20 verified at staging. First staging case-sensitive lookup failed before
+catalog mutation; explicit verified reuse of the SAME staged download corrected
+it, no second copy/raw installed JAR. Current Web public API independently
+reports0 active recordings/0 active tuner streams. Bootstrap restart approval
+requested because current MCP UI contexts are unavailable. Preserve original
+receipt20261206T142446Z-manager-OpenSageTVVibeCoreMCPPlugin.json and inspect
+installed/runtime state after restart before claiming physical control PASS.
+Follow-up normal manager job2e424d6238ef4ade9a3293b96faa9865 installs
+0.1.28.20261206.1500, JAR160ba793/package8b932792, through a distinct reviewed
+local download (not overwritten first-build bytes). User grants standing226
+Windows/Docker/MCP bootstrap authority. Guarded144204Z service restart loads
+the new actions, verifies exact installed JAR/20stock and actual0/0/0 activity.
+Missing pre-restart MCP UI state remains UNKNOWN. A configured capture device
+is not an active recording: stock GetActiveCaptureDevices means configured;
+the independent bootstrap guard uses active recordings/current media/live owner.
+
+Actual MCP provider Save, writable /var/tv replacement preserving25GB Leave
+Free, and the authorized tuner3 lineup binding pass. Guide returns107 viewable
+channels/current programmes. Owned recording9596efe72430407093af179932923707
+for Airing24048 starts asynchronously then proves MediaFile70214/recordingtrue.
+Its confirmed owned Stop observes recordingfalse/manualfalse; duplicate Stop
+does not replay cancellation. Actual fixed hardwareauto→nvenc→auto plus busy,
+missing-confirmation, invalid-enum and stale-CAS refusals pass. Tuner3 released
+through MCP, final0/0/0 and backendauto. Guide/storage intentionally remain.
+Consumer tests retain their separate parent scopes. Never restart while a new
+recording's in-memory custody is needed or cancel by guessed ID.
+The Non-Pro UI helper exited with214 preferences/power restored; it staged
+provider fields but never saved a managed provider or configured a tuner.
+Compact artifacts/results/MCP-SETUP-001/RESULT.md retains exact control scope,
+corrected harness observations and retired raw paths. Root STOCK-011 owns the
+remaining full GPU/client matrix; this is not parent closure or publication.
+
+## Current2026-12-02 - MCP-AUDIO-002 runtime qualification
+
+Audio-only TS commissioning no longer incorrectly requires video.restart_fix.
+Either supported enabled audio/restart feature can enable the same exact-UI
+hook; confirmation/CAS/third-party/refusal/restoration guards remain. Stock-JAR
+9Java/18Python tests pass. Normal-manager131032 is loaded on stock232 with
+the installed JAR digest and all20 protected files verified in
+artifacts/results/MCP-AUDIO-002/RESULT.md and Android AUDIO-009/FIELD_FOLLOWUP.json.
+Self-update stopped the bridge: immediate restart activity UNKNOWN under the
+standing232 missing-MCP exception, prior independent idle and no installer
+replay recorded. Actual audio-only Non-Pro source switching/seek/source-reset/
+disabled fallback and restoration pass. Final stock232 activity0/protected20
+verify. MCP-AUDIO-002 scoped complete; no normal-playback dependency, Pro175
+change or publication. Raw installer receipt is recoverable through Android
+artifacts/results/AUDIO-009/FIELD_RETIREMENT.json, not silently discarded.
+
+## Current2026-12-02 - MCP-AUDIO-001 scoped complete
+
+081800/JAR595868dd on stock232 adds only fixed companion audio Boolean CAS
+and bounded public ui.state source-language evidence.9Java/18Python tests and
+actual Non-Pro1222 enable/select/seek/new-source/disable/readback/restoration
+pass with AUDIO-008. Normal manager self-update/bootstrap retains UNKNOWN
+immediate pre-restart activity and original job;20stock verified, no replay.
+No normal-playback dependency or generic API proxy. Consumer compact proof:
+../opensagetv-vibe-android-client/artifacts/results/AUDIO-008/QUALIFICATION.json.
+
+## Current2026-12-01 - MCP-PLUGIN-INSTALL-002 complete
+
+Runtime27/JAR3bf54893 loaded by normal manager on unchanged stock232. Public
+CanPluginBeDisabled gates activation: Standard file-only Web plugins have no
+Java class and cannot report enabled; false is not installation failure.
+Toggleable Java/STVI checks stay strict. Eight Java/eighteen Python/package
+pass and actual file-only Web job completes under27, final activity0/stock20
+unchanged. Self-upgrade stopped bridge before terminal poll; no replay,
+standing232 bootstrap uses UNKNOWN pre-restart activity, not invented idle.
+Installed Web version independently inspected before separate known-state
+qualification. No175/Core/publication change. Compact owning result retains
+original false-negative, exact hashes/authority and corrected result.
+
+## Current 2026-11-28 UTC - MCP-PLUGIN-INSTALL-001 COMPLETE
+
+Manager/runtime26/JAR942fadf8 loaded on unchanged stock232. Eight Java/eighteen
+Python/source/package pass. Actual358-entry catalog found space-containing IDs;
+26 corrects25 and installs via its new direct MCP route, no second UI bootstrap.
+Actual local FFmpeg36 and repository commons-io2.5 tracked installs/duplicate
+protection/refusals/readbacks pass. RESTART jobs receive independently guarded
+restarts;20 stock hashes/final0/0/0/original sitefalse verified. Self-upgrade
+pre-restart UNKNOWN uses standing232 authority, not idle proof. One connection
+timeout recovered the same job, no precise cause claim. Local means registered
+normal XML/ZIP catalog, not raw upload/JAR copying. No publication/Pro/175/185
+mutation. Compact results/MCP-PLUGIN-INSTALL-001 records limits/retirement.
+TRANSPORT-003 Media3 real Push A/V/three seeks/pause/down3000/up3750 passes on
+1195; remaining delegate/fallback/physical gates stay open in its own project.
+
+## Current2026-11-27 - MCP-DIAG-PAIR-001
+
+COMPLETE. Development24/e9d28efb adds one fixed diagnostics.server_capture
+Boolean to existing CompanionSettings CAS/confirm/readback. Seven Java/fifteen
+Python/source/stock-JAR/package PASS. Normal manager/runtime24 loaded on stock175
+under new explicit active-restart approval: pre1recording/1UI, immediate UNKNOWN
+after self-update,26 stock hashes identical. Approval consumed. Actual false->
+true capture readback and unconfirmed400/exact-message/stale500/exact-checkpoint
+error refusals preserve true. Existing500 mapping is not a crash/accepted write.
+VCE-025/Android DIAG-016 actual paired Pro report gates pass; normal capture
+does not require MCP. Compact result artifacts/results/MCP-DIAG-PAIR-001/RESULT.md.
+No Core/publication; approval marker false. No further175 restart authority.
+
 ## Current2026-11-26 - PUBLISH-001
 
 User authorizes0.1.23 beta release/catalog submission. Approval marker is true

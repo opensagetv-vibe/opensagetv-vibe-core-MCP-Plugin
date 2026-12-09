@@ -119,7 +119,17 @@ def test() -> None:
     run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
          "org.opensagetv.vibe.coremcp.PluginCommissionerTest"])
     run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
+         "org.opensagetv.vibe.coremcp.PluginInstallerTest"])
+    run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
          "org.opensagetv.vibe.coremcp.PluginLifecycleTest"])
+    run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
+         "org.opensagetv.vibe.coremcp.AudioLanguageStateTest"])
+    run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
+         "org.opensagetv.vibe.coremcp.SetupCommissionerTest"])
+    run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
+         "org.opensagetv.vibe.coremcp.GuideRecordingCommissionerTest"])
+    run(["java", "-cp", os.pathsep.join((str(jar), str(CLASSES), str(TEST_CLASSES))),
+         "org.opensagetv.vibe.coremcp.PluginHardwareTestTest"])
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern="test_*.py")
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     if not result.wasSuccessful():
@@ -149,7 +159,7 @@ def validate() -> None:
 
     properties = release_properties()
     expected_properties = {
-        "VERSION": "0.1.23",
+        "VERSION": "0.1.29",
         "PACKAGE_ID": "opensagetv-vibe-core-MCP-Plugin",
         "REQUIRES_BUILD": "true",
         "PUBLISH_APPROVED": "true",
@@ -165,6 +175,9 @@ def validate() -> None:
     pyproject = (ROOT / "mcp/pyproject.toml").read_text(encoding="utf-8")
     if not re.search(rf'^version\s*=\s*"{re.escape(release)}"\s*$', pyproject, re.MULTILINE):
         raise RuntimeError("MCP adapter version does not match release.properties")
+    adapter_init = (ROOT / "mcp/src/opensagetv_vibe_core_mcp/__init__.py").read_text(encoding="utf-8")
+    if not re.search(rf'^__version__\s*=\s*"{re.escape(release)}"\s*$', adapter_init, re.MULTILINE):
+        raise RuntimeError("MCP adapter runtime version does not match release.properties")
 
     if (ROOT / ".git").exists():
         tracked_config = subprocess.run(

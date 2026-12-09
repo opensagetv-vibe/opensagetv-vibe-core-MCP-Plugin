@@ -1,5 +1,101 @@
 # Workflow
 
+## Screenshot-free stock setup (development0.1.28)
+
+Use the bounded setup MCP tools instead of automating STV Configure/wizard
+screens. `sage_setup_xmltv()` inspects the installed enabled wrapper; `apply`
+requires its checkpoint and explicit name/ID/local source/profile/logo/TMDB
+values. Save does not imply guide import. `sage_setup_recording_directory()`
+inspects existing locations; `replace` preserves the selected directory's
+disk-space rule through stock ChangeVideoDirectory, with an existing writable
+canonical target. No files move or are deleted. `sage_setup_capture_input()`
+inspects exact discovered inputs and local lineups; configure/release require
+the current checkpoint and confirmation. Never select a shared tuner until
+its other server is independently idle and borrowing is authorized.
+
+All three refuse busy or unknown recording/UI/client state. Inspect after any
+uncertain result before retry; there is no automatic mutation replay. An MCP
+self-upgrade can stop the old listener before status polling: preserve its
+original install job/receipt and inspect installed bytes, do not resubmit it.
+Obtain the existing restart/activity authority for loading pending classes;
+unknown activity is never zero merely because the bridge is unavailable.
+
+Use `sage_guide_current` for bounded current-airing IDs/checkpoints, then
+`sage_test_recording(start)` only after authorizing the exact tuner loan and
+independently checking its other server. Persist the returned opaque job before
+consumer tests. Poll actual `recording=true`/media ID; async Record acceptance
+alone is not capture proof. Stop only that job after clients exit, and verify
+the actual stopped state. Do not restart the bridge while an owned test job
+needs its in-memory custody. No guessed cancellation or file deletion.
+Consumer isolation during this exact recording is not restart-idle proof;
+retain the real `recordingCount=1` and `safeToRestart=false` in evidence.
+
+`sage_ffmpeg_hardware_setting` exposes only MIM enable, backend, hardware decode,
+growing decode and deinterlace values with fixed types/choices. Read first,
+confirm the expected value, require independent idle state for writes, verify
+readback and restore borrowed settings. No arbitrary INI/property/API control.
+
+The fixed hardware settings also include `hardware.direct_hardware_decode`
+(Owned Stream GPU Decode), preserving its existing true default. An explicit
+false selects Software decode/filter for owned streams while retaining a
+requested working hardware encoder. It does not manufacture missing driver
+profiles or qualify full-GPU output. On every failed test, inspect provider,
+encoder and consumer diagnostics before retry; distinguish an unsupported
+profile, invalid preflight, actual production defect and faulty test oracle.
+Never infer unsupported hardware from a single failed synthetic command.
+
+Run `sage_hardware_test(start)` with exact installed FFmpeg-plugin version and
+a fresh caller32-hex request ID. Persist the returned opaque job before polling;
+duplicate starts may observe it but never submit another diagnostic. A stopped
+bridge loses in-memory receipts: unknown status requires inspection, not a new
+Start retry. The plugin's fixed synthetic action is bounded120s; do not restart
+or reconfigure it mid-test. Missing confirmation, busy/unknown state, concurrent
+hardware test/settings changes and stale version refuse. `phase=complete`
+means diagnostics executed, not every codec/backend passed. Read stage results,
+then independently prove representative output/strict decode/client behavior.
+
+For AUDIO-008/009, read the exact owned UI's `ui.state.audioTracks` before/after
+the public Audio Change command. `observed=false` is unknown, not empty/PASS;
+an observed empty inventory is stock's advertised menu, not proof of no audio.
+Only a unique selected label yields an ordinal. Associate it with current media
+and advancing decoder/output evidence; one transcoded output track must not be
+misreported as the source inventory. The optional companion Boolean/hook uses
+existing exact-context/CAS/confirmation guards and must be restored after tests.
+TS hook enablement accepts an installed enabled audio-selection OR restart
+feature; do not enable the unrelated restart feature merely to commission audio.
+Both features remain default-off and normal playback never requires MCP.
+
+File-only Standard packages may install successfully without enabled state.
+Consult public CanPluginBeDisabled before EnablePlugin/readback; never fabricate
+enabled=true or replay an applied install after this reporting error. Java and
+selected STVI activation remains strict. Self-upgrade can stop the bridge before
+terminal polling: inspect installed/pending state, apply existing restart/activity
+authority, then verify loaded version/bytes before any resubmission.
+
+## General plugin installation (development0.1.26)
+
+Prefer MCP over screenshot/STV navigation: search with sage_plugin_catalog,
+inspect the exact ID/context, then start sage_plugin_install with the returned
+version/catalogCheckpoint and explicit confirmation. Poll its job ID; never
+retry InstallPlugin merely because a download is slow. Server plugins require
+zero recordings/clients; STVI uses only the isolated selected commissioning UI.
+An OK result still needs installed-version/enabled/runtime verification.
+RESTART is pending work, not automatic restart authority or loaded-code proof.
+Recheck activity immediately before an independently authorized restart.
+
+For local builds, first stage the reviewed XML/ZIPs in the administrator-owned
+normal SageTV local catalog using the existing guarded deployment workflow.
+Use ordinary public RefreshAvailablePlugins, inspect and install exactly as
+for repository plugins. Do not copy JARs into installed directories or edit
+installed-plugin properties. Never accept arbitrary API/class/shell expressions.
+The generic ID capability is intentional user-requested privileged installation;
+it does not broaden unrelated configuration, filesystem or lifecycle tools.
+
+Qualification includes stock-JAR Java8, all six plugin types, catalog/local
+visibility, compatibility/confirmation/version/checkpoint/busy/unknown refusals,
+asynchronous job/idempotent polling and pending-restart behavior. Deployment
+must additionally verify stock hashes and real manager/runtime readback.
+
 For ADAPT-001 testing, read `sage_adaptive_bitrate_test(operation="status")`
 and match the exact opaque test handle to the owned client's buffer report.
 Override with its current revision, target within startup min/max, confirmation
@@ -26,18 +122,18 @@ Apply this policy to every task workflow, including dependency fixes across
 Vibe repositories. Fix and test necessary plugins and update the test-server
 plugin without asking again solely for repository-boundary approval.
 
-Prefer the Android client, then a stock-compatible plugin. Change non-stock
-`.232` Core only for a proven production defect that neither can correct;
-document the API gap and alternatives, keep optional negotiation and safe
-stock/older-client fallback, and run affected compatibility tests. Never patch
-Core merely to simplify testing.
+Prefer the Android client, then a stock-compatible plugin. All three servers
+`.175`, `.185` and `.232` preserve stock Sage.jar, native Core and original
+FFmpeg. The historical non-stock `.232` Core exception is superseded: document
+an API gap and alternatives, keep optional negotiation and safe older-client
+fallback, and qualify supported plugin/container fixes only. Never patch Core.
 
 Stock `.175` installation changes are limited to plugin installation/update.
 Do not modify its stock Sage.jar, stock FFmpeg, Core binaries, or server
 installation/configuration files. Preserve user settings, recordings and
 unrelated clients; reversible supported SageTV playback APIs remain allowed.
 
-Non-stock `.232` restarts are authorized for task updates without asking
+Stock `.232` restarts are authorized for task updates without asking
 again; coordinate them with active test guards and preserve data/settings.
   Always ask the user before restarting stock `.175`, even when it appears idle,
   unless an explicit user-granted bounded restart window is active. Record

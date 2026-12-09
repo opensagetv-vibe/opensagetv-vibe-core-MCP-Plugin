@@ -1,5 +1,27 @@
 # Tasks
 
+PUBLISH-002 (Web owner),2026-12-09: explicit publication approval enables the
+0.1.29 beta package. Stock-JAR build, bounded Java/Python control tests and
+package validation precede exact-head CI and catalog publication. Existing
+commissioning scopes are retained; MCP remains optional for normal playback.
+
+MCP-GPU-DEVICE-001 is complete to stock225 configuration scope; native output
+and consumer qualification remain with STOCK-013/MIM-AMD-LINUX-001.
+
+MCP-AUDIO-002 is scoped complete in its ledger/results. Actual audio-only
+Non-Pro commissioning/restoration and final protected stock232 audits pass.
+
+MCP-PLUGIN-INSTALL-002 file-only Standard activation reporting is complete;
+runtime27 on stock232, compact result and ledger own exact scope.
+
+MCP-PLUGIN-INSTALL-001 is COMPLETE to stock232 commissioning scope; development
+26 is loaded. General local/repository installation replaces the old fixed-ID
+limitation, not the stock Core protections. See its ledger/result below.
+
+MCP-DIAG-PAIR-001 COMPLETE: manager/runtime24/e9d28efb on unchanged stock175,
+actual new capture Boolean CAS/readback and stale/unconfirmed refusal PASS.
+Normal capture never depends on MCP; see its compact result/ledger below.
+
 
 
 MCP-DVD-MENU-001 and MCP-TIMESCROLL-001 COMPLETE2026-11-10 on stock232/Non-Pro.
@@ -17,6 +39,12 @@ artifacts/results/VCE-018/019/020/RESULT.md for exact gates/restoration.
 
 This file records only the current project state.
 
+MCP-HW-001 scoped complete; asynchronous diagnostic control is not a blanket
+GPU certification. Parent STOCK-011 retains VAAPI/client qualification.
+
+MCP-SETUP-001 is scoped complete; see its ledger/compact result. Parent
+STOCK-011 retains GPU/client qualification, not an unfinished MCP setup gate.
+
 Current2026-11-10: MCP0.1.14 manager-loaded on stock232. VCE-015/016/017
 commissioning children complete; exact hooks/options/power restored,0activity/
 protected hashes. Windows deferred, no production MCP dependency/publication.
@@ -26,6 +54,107 @@ MCP-ADAPT-TEST-001 control qualification is recorded in the ledger. Parent
 ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
 
 ## Checklist change ledger
+
+- [x] **MCP-GPU-DEVICE-001 - Typed Linux render-node commissioning** (2026-12-08).
+  Normal-manager29/JAR87a332b2 and FFmpeg41/JAR23e5ec50 load on stock225.
+  Independent idle, canonical128->129 and129->128->129 CAS/readback pass;
+  invalid path/unconfirmed/Windows refuse400 and stale expected value refuses
+  without mutation. Twelve Java/24 Python/stock-package checks pass; original
+  stock20 and retained installed-release20 unchanged. Known self-update stops
+  old listener: persist original job, inspect staged rename/JAR hash, authorized
+  dedicated225 bootstrap with UI UNKNOWN, never replay install. Final129 is
+  RX5500, not onboard128. See artifacts/results/MCP-GPU-DEVICE-001/RESULT.md.
+  No arbitrary API/INI/filesystem proxy, Core change or playback MCP dependency.
+
+- [x] **MCP-HW-001 - Bounded asynchronous installed-plugin hardware diagnostic**
+  (2026-12-06, parent STOCK-011/MIM-WSL-001). Original acceptance: fixed public
+  FFmpeg Hardware Test, exact version/confirm/request ID, independent idle,
+  opaque async job/no replay and no shell/API/path proxy. Stock-JAR12Java/
+ 23Python/package PASS; manager1600/JAR51ec2f80 and protected20 verified.
+  Actual baseline/overlay diagnostics and duplicate-same-job polling pass;
+  physical unconfirmed/stale/unknown refusals and final0/0/0 verify. A completed
+  diagnostic honestly reports failing VAAPI stages; parent hardware proof stays
+  separate. No Core175232/Pro/publication or normal-playback dependency.
+  Exact hashes/authority/limits: artifacts/results/MCP-HW-001/RESULT.md.
+
+- [x] **MCP-SETUP-001 - Screenshot-free stock server commissioning**
+  (2026-12-06, parent STOCK-011). Original acceptance: public XMLTV Save,
+  writable recording storage and discovered capture-lineup configure/release,
+  with confirmation/checkpoint/independent idle/readback and no generic proxy.
+  User follow-up adds bounded current guide, opaque owned recording custody
+  and fixed typed hardware CAS. Stock-JAR11Java/22Python/package PASS; normal
+  manager1500/JAR160ba793 loaded on stock226,20protected files unchanged.
+  Actual107-channel guide/recording70214 start-stop, backendauto→nvenc→auto,
+  busy/unconfirmed/unknown/stale refusals and tuner release pass. Final0/0/0,
+  backendauto; saved guide/storage intentionally remain. Self-update bootstrap
+  records UNKNOWN immediate MCP UI state and no install replay. No175/232,
+  publication, Core change or normal-playback dependency. Compact scope and
+  corrected harness observations: artifacts/results/MCP-SETUP-001/RESULT.md.
+
+- [x] **MCP-AUDIO-002 - TS hook commissioning for audio-only opt-in.**
+  AUDIO-008/VCE-028 dependency: accept either supported enabled source-audio or
+  restart feature, retaining plugin enable, exact UI, confirmation/CAS and
+  third-party guards. Stock-JAR9Java/18Python and actual Non-Pro audio-only
+  opt-in/source switching/disabled fallback/restoration pass. Runtime131032/
+  JAR7cd12db0 normal-manager installed,20stock protected. Self-update bootstrap
+  immediate activity stays UNKNOWN under standing232 authority, no installer
+  replay; final independent activity0. No normal-playback dependency, Pro175 or
+  publication change. See artifacts/results/MCP-AUDIO-002/RESULT.md.
+
+- [x] **MCP-AUDIO-001 - Bounded optional Push-audio commissioning setting.**
+  Fixed video.audio_selection Boolean CAS/readback preserves confirmation,
+  target and old/missing refusal; ui.state exposes bounded public audio labels/
+  current language without guessed ambiguous ordinals or generic API proxy.
+ 9Java/18Python tests pass against verified stock Jar.081800/JAR595868dd
+  normal manager and recorded missing-bridge bootstrap verify protected20;
+  immediate bootstrap activity remains UNKNOWN, never idle proof. Actual
+  Non-Pro AUDIO-008 enable/select/seek/new-source/disable/readback/restoration
+  pass. No normal-playback dependency. Details in sibling Android
+  artifacts/results/AUDIO-008/QUALIFICATION.json.
+
+- [x] **MCP-PLUGIN-INSTALL-002 (2026-12-01 UTC).** WEB-134 installed its Web WAR
+  but MCP26 incorrectly required enabled state for Standard with no Java class.
+  Public CanPluginBeDisabled now gates activation; file-only enabledReadback
+  stays false, not false enabled or install failure. Toggleable Java/STVI
+  checks remain. Eight Java/eighteen Python/stock-JAR/package pass; manager
+  runtime27/JAR3bf54893 and actual file-only Web install job complete on stock232.
+  Self-upgrade bridge stopped before terminal poll; no uncertain install replay,
+  standing232 bootstrap pre-activity UNKNOWN recorded, stock20 unchanged/final0.
+  Previously applied Web state independently inspected before a separate known-
+  state idempotent qualification under27. No175/Core/publication change.
+
+- [x] **MCP-PLUGIN-INSTALL-001 (2026-11-28 UTC).** User requests all compatible
+  local/repository plugins. General public-API catalog/inspect and asynchronous
+  install/status support all six types, exact metadata/version/confirmation,
+  independent activity guards, isolated STVI activation and duplicate-job
+  protection; no filesystem/installed-registry bypass or implicit restart.
+  Eight stock-JAR Java/eighteen Python/source/package gates pass. Actual358-entry
+  catalog exposed/fixed space-containing IDs. Normal manager26/JAR942fadf8 is
+  loaded on stock232;25->26 self-update, local FFmpeg36 and repository commons-io
+ 2.5 installations/readbacks pass directly through MCP without UI navigation.
+  Both ordinary installs report restart_required, not loaded-code success;
+  separately guarded restarts/readbacks pass. Actual bad confirmation/version/
+  checkpoint and pending-restart refusals pass. One transient HTTP connection
+  timeout recovers the same existing job without replay; no root-cause claim.
+ 20 protected stock files unchanged, final0/0/0 activity, original runtime site
+  false restored. MCP self-update pre-restart activity remains UNKNOWN under
+  standing232 bootstrap authority; later restarts have fresh idle proof. No
+  Pro/175/185/publication or all-third-party runtime certification. Local means
+  administrator-registered normal XML/ZIP catalog, not raw JAR seeding. Compact
+  artifacts/results/MCP-PLUGIN-INSTALL-001/RESULT.md and VALIDATION.json;
+  raw retirement preserves original relative paths in root deleteme.
+
+- [x] **MCP-DIAG-PAIR-001 (VCE-025/Android DIAG-016,2026-11-27).**
+  Add only diagnostics.server_capture Boolean to existing bounded authenticated
+  companion CAS/confirm/readback; stock compile/seven Java/fifteen Python/source/
+  package PASS. Normal manager24/e9d28efb loaded on stock175 after new explicitly
+  authorized active restart: pre1recording/1UI, immediate UNKNOWN after bridge
+  self-update,26 protected hashes identical. Actual capture false->true readback
+  and exact unconfirmed400/stale-CAS500 error refusals preserve true. The500 is
+  the existing checked-state error mapping, not an accepted write or JVM crash.
+  Actual Pro paired evidence is qualified by VCE-025/DIAG-016. No Core/normal
+  playback dependency/publication; approval remains false. Compact result in
+  artifacts/results/MCP-DIAG-PAIR-001/RESULT.md.
 
 - [x] **PUBLISH-001 MCP preparation (2026-11-26).** User authorizes0.1.23
   beta publication. Enable its explicit approval marker; stock-JAR Java8

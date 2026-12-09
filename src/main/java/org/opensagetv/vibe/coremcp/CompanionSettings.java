@@ -28,8 +28,8 @@ final class CompanionSettings {
     static final String TS_PLAYER = "org.opensagetv.vibe.clientextension.ClientExtensionTsPlayer";
     static final String TS_PROPERTY = "media_player_plugin_class/ts";
     private static final List<String> KEYS = Arrays.asList(
-            "enabled", "reload.recovery", "trace.dvd", "dvd.tv_skip_keys", "diagnostics.enabled",
-            "video.restart_fix", "video.caption_bridge", "video.state_bridge", "dvd.client_controls", "dvd.owned_navigation", "dvd.owned_mode", "dvd.skip_menus", "dvd.skip_previews");
+            "enabled", "reload.recovery", "trace.dvd", "dvd.tv_skip_keys", "diagnostics.enabled", "diagnostics.server_capture",
+            "video.restart_fix", "video.audio_selection", "video.caption_bridge", "video.state_bridge", "dvd.client_controls", "dvd.owned_navigation", "dvd.owned_mode", "dvd.skip_menus", "dvd.skip_previews");
     private final Api api;
     CompanionSettings(Api api) { this.api = api; }
 
@@ -188,7 +188,10 @@ final class CompanionSettings {
     synchronized Map<String, Object> tsHook(String context, String expected,
             Boolean enabled, boolean confirm) {
         Object plugin = plugin();
-        requireSupported(plugin, "video.restart_fix");
+        boolean restartSupported=supports(plugin,"video.restart_fix");
+        boolean audioSupported=supports(plugin,"video.audio_selection");
+        if(!restartSupported&&!audioSupported)
+            throw new IllegalStateException("Installed companion lacks TS hook options");
         requireContext(context);
         String current = String.valueOf(api.ui(context, "GetProperty", TS_PROPERTY, ""));
         if (enabled != null) {
@@ -199,8 +202,9 @@ final class CompanionSettings {
                 throw new IllegalStateException("TS player changed since checkpoint");
             if (enabled.booleanValue() && (!"true".equals(
                     bool(api.global("GetPluginConfigValue", plugin, "enabled")))
-                    || !"true".equals(bool(api.global("GetPluginConfigValue", plugin, "video.restart_fix")))))
-                throw new IllegalStateException("TS restart feature is disabled");
+                    || !(restartSupported&&"true".equals(bool(api.global("GetPluginConfigValue",plugin,"video.restart_fix")))
+                    || audioSupported&&"true".equals(bool(api.global("GetPluginConfigValue",plugin,"video.audio_selection"))))))
+                throw new IllegalStateException("TS restart and source-audio features are disabled");
             String target = enabled.booleanValue() ? TS_PLAYER : "";
             api.ui(context, "SetProperty", TS_PROPERTY, target);
             current = String.valueOf(api.ui(context, "GetProperty", TS_PROPERTY, ""));
@@ -225,10 +229,14 @@ final class CompanionSettings {
         return selected;
     }
     private void requireSupported(Object plugin, String key) {
+        if(supports(plugin,key))return;
+        throw new IllegalStateException("Installed companion lacks requested option");
+    }
+    private boolean supports(Object plugin,String key) {
         Object settings = api.global("GetPluginConfigSettings", plugin);
         if (settings instanceof Object[]) for (Object setting : (Object[]) settings)
-            if (key.equals(setting)) return;
-        throw new IllegalStateException("Installed companion lacks requested option");
+            if (key.equals(setting)) return true;
+        return false;
     }
     private void requireContext(String context) {
         if (context == null || !context.matches("[0-9A-Fa-f]{12}"))

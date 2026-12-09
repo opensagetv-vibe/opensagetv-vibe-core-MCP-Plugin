@@ -1,5 +1,88 @@
 # OpenSageTV Vibe Core MCP Plugin
 
+Development0.1.28 adds bounded stock setup tools: `sage_setup_xmltv`,
+`sage_setup_recording_directory` and `sage_setup_capture_input`. Inspect first;
+writes require explicit confirmation, the returned configuration checkpoint
+and independently idle recording/UI/client inventories. XMLTV uses only its
+installed wrapper's six provider fields and explicit Save. Sources are existing
+local XML files; no generic plugin-setting/property/API proxy is exposed.
+Storage uses public ChangeVideoDirectory, preserving its rule/size and never
+moving/deleting files. Capture setup accepts only an exact discovered input and
+advertised local lineup, refuses implicit overwrite and offers explicit release.
+Shared tuner ownership on other servers still needs independent verification.
+Additional tools paginate current guide (`sage_guide_current`), start/poll/stop
+only opaque bridge-owned current test recordings (`sage_test_recording`), and
+CAS fixed typed hardware settings (`sage_ffmpeg_hardware_setting`). Record
+acceptance is asynchronous, not evidence of capture. No arbitrary cancellation,
+file deletion or ownership inference after restart is allowed. Hardware writes
+require independent idle state; normal playback never depends on these tools.
+Stock-JAR12Java/23Python/package checks pass. MCP-SETUP-001 and MCP-HW-001
+qualify actual stock226 controls; manager1700 additionally verifies fixed
+`hardware.direct_hardware_decode` CAS/readback for the WSL encode-only gate.
+No release or normal-playback dependency is implied.
+
+The follow-up `sage_hardware_test` runs only the installed FFmpeg plugin's
+fixed synthetic Hardware Test as an asynchronous owned job. Supply an exact
+installed version, confirmation and a unique32-hex request ID; persist the
+returned job and poll it. A duplicate request ID observes that job, never reruns
+the diagnostic. Busy/unknown state, concurrent test/settings changes, stale
+versions and missing providers refuse. Completion means the diagnostic ran,
+not that every reported GPU/backend passed. MCP-HW-001 owns installed proof.
+
+Development MCP-AUDIO-001 adds Boolean CAS/readback for the optional companion
+`video.audio_selection` and bounded public STV audio labels in existing
+`ui.state.audioTracks`. It uses `GetDVDAvailableLanguages` and
+`GetDVDCurrentLanguage` for TS as well as DVD; it does not control the decoder,
+expose arbitrary APIs or become a normal-playback dependency. Duplicate/unknown
+labels have selectedIndex-1, not an invented first-track match. Audible/output
+selection still needs separate physical evidence.
+
+Development0.1.27 corrects file-only Standard installation reporting through
+public CanPluginBeDisabled. Packages without a Java implementation (such as
+Web WARs) do not falsely require enabled state. Existing Java/STVI activation
+guards remain. Stock232 runtime27,8Java/18Python and actual file-only install
+pass with stock20 unchanged; see MCP-PLUGIN-INSTALL-002. Unreleased.
+
+Development **0.1.26** is qualified on stock Linux232:358-entry catalog,
+direct MCP self/local FFmpeg/repository commons-io installations, job polling,
+duplicate/refusal guards and loaded-version readback pass. Eight Java/eighteen
+Python/source/package checks pass;20 protected stock files unchanged. See
+MCP-PLUGIN-INSTALL-001 in TASKS/HANDOFF for physical scope, local-catalog inputs,
+restart authority and limitations. No publication or third-party-runtime blanket
+certification.26 also supports stock identifiers containing spaces.
+
+Development0.1.25 adds general screenshot-free plugin commissioning on explicit
+user request. `sage_plugin_catalog` searches all configured repositories and
+stock local development catalogs. `sage_plugin_inspect(plugin_id, context="")`
+returns exact available version, dependencies, compatibility, installed state
+and `catalogCheckpoint`. `sage_plugin_install(plugin_id, expected_version,
+catalog_checkpoint, confirm=True)` returns a job ID; poll
+`sage_plugin_install_status(job_id)`. All six stock types and third-party IDs
+are supported, not a Vibe-only allowlist. No STV navigation is needed for server
+plugins. STVI activation requires its exact isolated connected UI, but no
+screenshots or UI navigation. Pending restart is reported, never executed.
+
+Local bundles must have normal SageTV plugin XML and ZIP packages registered
+by the administrator in `SageTVPluginsDev.xml`, or `SageTVPluginsDev.d` with
+developer mode enabled. Stock SageTV merges those with repository entries;
+the installer sees both. This is not a raw ZIP/JAR upload or an arbitrary
+filesystem-writing API. Installing never fabricates plugin registry state.
+SageTV resolves dependencies and checks packages. The checkpoint covers public
+catalog metadata, not a cryptographic package attestation; trust the configured
+catalogs. Use checksummed local package descriptors without bypassing stock
+Core protection. Ordinary playback remains independent of MCP.
+
+Repeated identical install requests return the same job, including terminal
+failures, rather than replaying a download after an HTTP timeout. A pending
+restart blocks another install. After restart, inspect installed state again;
+job history is in-memory and unknown jobs must not imply failure or trigger
+automatic reinstallation. Read-only discovery never installs a plugin.
+
+Development0.1.24 adds only the fixed diagnostics.server_capture Boolean to
+existing companion configuration get/set, with confirmation/CAS/readback.
+It commissions optional Client Extension paired AUTO server evidence; normal
+capture/upload never depends on MCP. No arbitrary API/setting/control added.
+
 Development0.1.23 adds `sage_adaptive_bitrate_test`: inspect the shared MIM
 controller's opaque session handles, override one adjusted session's bitrate,
 or clear its override. Writes require confirmation and the current revision.
