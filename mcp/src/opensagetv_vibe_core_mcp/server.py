@@ -112,11 +112,15 @@ def sage_ffmpeg_hardware_setting(setting: str, value: str = "", expected: str = 
     No arbitrary INI keys, ports, process commands or plugin actions are accepted.
     """
     allowed = {"general.enabled", "hardware.backend", "hardware.hardware_decode", "hardware.direct_hardware_decode",
-               "hardware.active_file_hardware_decode", "hardware.linux_render_device", "filters.deinterlace"}
+               "hardware.active_file_hardware_decode", "hardware.linux_render_device", "filters.deinterlace",
+               "closed_captions.preserve_a53cc", "stdinctrl.intel185_uhd_open_gop_rate",
+               "stdinctrl.intel185_arc_open_gop_rate", "stdinctrl.intel185_completed_eof_loop"}
     if setting not in allowed or platform not in ("linux", "windows") or type(apply) is not bool or type(confirm) is not bool:
         raise ValueError("Fixed hardware setting/platform and Boolean operation required")
     if apply and (not confirm or not value or not expected):
         raise ValueError("Explicit value/expected/confirmation required")
+    if setting.startswith("stdinctrl.intel185_") and platform != "linux":
+        raise ValueError("Intel185 profile requires the Linux plugin")
     if setting == "hardware.linux_render_device" and (platform != "linux" or apply and not re.fullmatch(r"/dev/dri/renderD(?:12[89]|1[3-9][0-9]|2[0-4][0-9]|25[0-5])", value)):
         raise ValueError("Canonical Linux DRM render node128..255 required")
     return _call("plugin.config_set" if apply else "plugin.config_get", server,

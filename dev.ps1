@@ -1,6 +1,8 @@
 [CmdletBinding(PositionalBinding=$false)]
 param([Parameter(ValueFromRemainingArguments=$true)][string[]]$Arguments)
 $ErrorActionPreference='Stop'
+& python (Join-Path $PSScriptRoot 'workspace.py') | Out-Null
+if ($LASTEXITCODE -ne 0) { throw 'Project storage initialization failed' }
 $root=Split-Path -Parent $MyInvocation.MyCommand.Path
 function Convert-ToWslPath([string]$Path){
   $full=[IO.Path]::GetFullPath($Path)

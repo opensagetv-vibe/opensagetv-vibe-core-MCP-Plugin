@@ -1,5 +1,21 @@
 # OpenSageTV Vibe Core MCP Plugin
 
+## Current local storage
+
+Run this project's `python workspace.py` from any directory to recreate
+`../../workspace/opensagetv-vibe-core-MCP-Plugin/tmp`, `output` and `persistent`.
+Build/test/run entrypoints use these external folders; source stays here.
+`tmp` holds caches/staging/active captures; `output` holds packages, fixtures
+and compact results; `persistent` holds local settings, credentials and keys.
+Do not delete the whole workspace without backing up persistent data and
+private email. Missing folders are recreated; missing unique contents are not.
+Retire obsolete owned data to `workspace/_deleteme/opensagetv-vibe-core-MCP-Plugin/` with its
+original relative path. Never empty it automatically. Emails belong only in
+`workspace/_EMAIL/` and never in Git/packages. Older artifact paths below are
+historical; see `workspace/shared/output/STOCK-CLEANUP-001/LAYOUT_MOVES.jsonl`
+for the hash-verified relocation map. Shared scripts now live in
+`projects/shared/scripts/`, but this project's initializer is self-contained.
+
 Development0.1.28 adds bounded stock setup tools: `sage_setup_xmltv`,
 `sage_setup_recording_directory` and `sage_setup_capture_input`. Inspect first;
 writes require explicit confirmation, the returned configuration checkpoint

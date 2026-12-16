@@ -1,5 +1,54 @@
 # Handoff
 
+## 2026-12-16 source synchronization
+
+The bounded Python MCP hardware-setting adapter now exposes the same Linux-only
+Intel185 completed-EOF-loop Boolean already accepted by the Java bridge. Its
+allowlist/platform/confirmation tests and stock-JAR suite pass. This is a test
+control only; it does not change playback or qualify the parent Mesa path.
+
+## MCP-INTEL185-PROFILES-001 — bounded controls complete2026-12-14
+
+The existing idle/Boolean CAS control now accepts only the two Linux Intel185
+profile opt-ins and A53 preservation in addition to its previous fixed keys.
+Stock-JAR Java and25 Python adapter tests pass. Normal-manager private
+0.1.29.20261214.2 loaded; actual readback/restoration passes. Known self-update
+stopped its listener: exact staged .jar.32 and installed version were inspected
+before the authorized bootstrap, with missing lab activity recorded UNKNOWN.
+Native185's independent guard remained available. No arbitrary INI/API access
+or normal-playback MCP requirement. Parent STOCK-020 remains open after the
+candidate's ordinary VAAPI startup assertion; stock owner
+output/results/STOCK-020/handoff-20261214/RESULT.md owns acceptance/evidence.
+
+## Current local storage
+
+Run this project's `python workspace.py` from any directory to recreate
+`../../workspace/opensagetv-vibe-core-MCP-Plugin/tmp`, `output` and `persistent`.
+Build/test/run entrypoints use these external folders; source stays here.
+`tmp` holds caches/staging/active captures; `output` holds packages, fixtures
+and compact results; `persistent` holds local settings, credentials and keys.
+Do not delete the whole workspace without backing up persistent data and
+private email. Missing folders are recreated; missing unique contents are not.
+Retire obsolete owned data to `workspace/_deleteme/opensagetv-vibe-core-MCP-Plugin/` with its
+original relative path. Never empty it automatically. Emails belong only in
+`workspace/_EMAIL/` and never in Git/packages. Older artifact paths below are
+historical; see `workspace/shared/output/STOCK-CLEANUP-001/LAYOUT_MOVES.jsonl`
+for the hash-verified relocation map. Shared scripts now live in
+`projects/shared/scripts/`, but this project's initializer is self-contained.
+
+## Stock-only cleanup and central raw storage (2026-12-09)
+
+Raw captures/logs formerly under this project now resolve through workspace
+`artifacts/results/STOCK-CLEANUP-001/CAPTURE_RELOCATIONS.jsonl` plus `PROJECT_FIRST_RELOCATIONS.jsonl`, or exact
+retirement receipts. Ongoing evidence is under workspace
+`artifacts/opensagetv-vibe-core-MCP-Plugin/active/`; retired data is in root `deleteme/`.
+Written task/results retain their original build, device, settings and scope;
+relocation does not establish a new PASS. Source/settings/current interfaces
+and canonical fixtures remain. Follow workspace `artifacts/README.md` and use
+`scripts/workspace-artifacts.py`; older project-local capture paths below are
+historical. Mesa/WSL investigations remain paused; no publication in cleanup.
+
+
 ## MCP-GPU-DEVICE-001 complete2026-12-08
 
 Normal-manager29/JAR87a332b2 and FFmpeg41/23e5ec50 load on unmodified stock225.

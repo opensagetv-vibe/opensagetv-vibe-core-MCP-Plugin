@@ -23,6 +23,7 @@ final class PluginCaptionSettings {
     }
     static final String SETTING="caption_side_channel.enabled";
     static final String RATE_SETTING="stdinctrl.runtime_bitrate_control";
+    static final String EOF_SETTING="stdinctrl.intel185_completed_eof_loop";
     PluginCaptionSettings(Api api) { this.api=api; }
 
     synchronized Map<String,Object> hardwareTest(Map<String,String> request) {
@@ -135,7 +136,7 @@ final class PluginCaptionSettings {
     }
     private Object plugin(String pluginId,String setting) {
         String id=pluginId ==null ? "" : pluginId.toLowerCase(Locale.US);
-        if ("hardware.linux_render_device".equals(setting) && !"sagetvffmpegpluginlinux".equals(id))
+        if (("hardware.linux_render_device".equals(setting)||setting.startsWith("stdinctrl.intel185_")) && !"sagetvffmpegpluginlinux".equals(id))
             throw new IllegalArgumentException("Linux render selection requires the Linux plugin");
         if (!("sagetvffmpegpluginlinux".equals(id) || "sagetvffmpegpluginwinx64".equals(id))
                 || !(SETTING.equals(setting)||RATE_SETTING.equals(setting)||hardwareSetting(setting)||"action.runBitrateTest".equals(setting)||"runtimeBitrateTest.status".equals(setting)||"adaptiveTest.sessions".equals(setting)||"action.adaptiveTest".equals(setting)||"action.runHardwareTest".equals(setting)||"hardwareTest.raw".equals(setting))) throw new IllegalArgumentException("Plugin setting not allowlisted");
@@ -161,7 +162,8 @@ final class PluginCaptionSettings {
     }
     private static boolean hardwareSetting(String setting) {
         return Arrays.asList("general.enabled","hardware.backend","hardware.hardware_decode","hardware.direct_hardware_decode",
-                "hardware.active_file_hardware_decode","hardware.linux_render_device","filters.deinterlace").contains(setting);
+                "hardware.active_file_hardware_decode","hardware.linux_render_device","filters.deinterlace",
+                "closed_captions.preserve_a53cc","stdinctrl.intel185_uhd_open_gop_rate","stdinctrl.intel185_arc_open_gop_rate",EOF_SETTING).contains(setting);
     }
     private static void requireSetting(String setting) {
         if (!SETTING.equals(setting)&&!RATE_SETTING.equals(setting)&&!hardwareSetting(setting))

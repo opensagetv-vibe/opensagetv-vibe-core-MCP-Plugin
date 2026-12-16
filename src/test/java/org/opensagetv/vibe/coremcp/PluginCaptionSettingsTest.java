@@ -10,14 +10,15 @@ public final class PluginCaptionSettingsTest {
         boolean busy;
         final java.util.Map<String,String> hardware=new java.util.LinkedHashMap<>();
         Api(){hardware.put("general.enabled","true");hardware.put("hardware.backend","auto");hardware.put("hardware.linux_render_device","/dev/dri/renderD128");
-            hardware.put("hardware.hardware_decode","false");hardware.put("hardware.direct_hardware_decode","true");hardware.put("hardware.active_file_hardware_decode","false");hardware.put("filters.deinterlace","auto");}
+            hardware.put("hardware.hardware_decode","false");hardware.put("hardware.direct_hardware_decode","true");hardware.put("hardware.active_file_hardware_decode","false");hardware.put("filters.deinterlace","auto");
+            hardware.put("closed_captions.preserve_a53cc","true");hardware.put("stdinctrl.intel185_uhd_open_gop_rate","false");hardware.put("stdinctrl.intel185_arc_open_gop_rate","false");hardware.put(PluginCaptionSettings.EOF_SETTING,"true");}
         public Object call(String name,Object... args) {
             if(name.equals("GetCurrentlyRecordingMediaFiles")||name.equals("GetUIContextNames")||name.equals("GetConnectedClients"))return busy?new Object[]{"busy"}:new Object[0];
             if (name.equals("GetInstalledPlugins")) return available ? new Object[]{plugin} : new Object[0];
             if (name.equals("GetPluginIdentifier")) return "SageTVFFmpegPluginLinux";
             check(args[0]==plugin,"typed installed object only");
             if (name.equals("IsPluginEnabled")) return enabled;
-            if (name.equals("GetPluginConfigSettings")) return new String[]{PluginCaptionSettings.SETTING,PluginCaptionSettings.RATE_SETTING,"action.runBitrateTest","runtimeBitrateTest.status","adaptiveTest.sessions","action.adaptiveTest","general.enabled","hardware.backend","hardware.hardware_decode","hardware.direct_hardware_decode","hardware.active_file_hardware_decode","hardware.linux_render_device","filters.deinterlace"};
+            if (name.equals("GetPluginConfigSettings")) return new String[]{PluginCaptionSettings.SETTING,PluginCaptionSettings.RATE_SETTING,"action.runBitrateTest","runtimeBitrateTest.status","adaptiveTest.sessions","action.adaptiveTest","general.enabled","hardware.backend","hardware.hardware_decode","hardware.direct_hardware_decode","hardware.active_file_hardware_decode","hardware.linux_render_device","filters.deinterlace","closed_captions.preserve_a53cc","stdinctrl.intel185_uhd_open_gop_rate","stdinctrl.intel185_arc_open_gop_rate",PluginCaptionSettings.EOF_SETTING};
             if(hardware.containsKey(args[1])) {
                 if(name.equals("GetPluginConfigValue"))return hardware.get(args[1]);
                 if(name.equals("SetPluginConfigValue")){writes++;hardware.put((String)args[1],(String)args[2]);return null;}
@@ -98,6 +99,19 @@ public final class PluginCaptionSettingsTest {
         api.busy=true;rejected(()->settings.set(id,"hardware.linux_render_device","/dev/dri/renderD129","/dev/dri/renderD128",true));api.busy=false;
         check(api.writes==before,"invalid/stale/busy render changes never write");
         check(settings.set(id,"hardware.linux_render_device","/dev/dri/renderD129","/dev/dri/renderD128",true).equals("/dev/dri/renderD128"),"render-node restoration");
+        for(String option:new String[]{"closed_captions.preserve_a53cc","stdinctrl.intel185_uhd_open_gop_rate","stdinctrl.intel185_arc_open_gop_rate",PluginCaptionSettings.EOF_SETTING}) {
+            String original=api.hardware.get(option),changed="true".equals(original)?"false":"true";
+            int checkpoint=api.writes;
+            rejected(()->settings.set(id,option,original,changed,false));
+            rejected(()->settings.set(id,option,changed,changed,true));
+            rejected(()->settings.set(id,option,original,"arbitrary",true));
+            api.busy=true;rejected(()->settings.set(id,option,original,changed,true));api.busy=false;
+            check(api.writes==checkpoint,"invalid or busy profile/caption changes never write");
+            check(settings.set(id,option,original,changed,true).equals(changed),"profile/caption CAS readback");
+            check(settings.set(id,option,changed,original,true).equals(original),"profile/caption restore");
+            if(option.startsWith("stdinctrl.intel185_"))rejected(()->settings.get("sagetvffmpegpluginwinx64",option));
+        }
+        rejected(()->settings.get(id,"stdinctrl.intel185_unknown_rate"));
         System.out.println("PASS: typed installed plugin Boolean scope/confirm/expected/readback/restore");
     }
 }

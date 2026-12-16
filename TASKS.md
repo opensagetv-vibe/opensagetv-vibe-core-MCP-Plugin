@@ -55,6 +55,15 @@ ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
 
 ## Checklist change ledger
 
+- [x] **MCP-INTEL185-PROFILES-001** — bounded controls complete2026-12-14.
+  Parent STOCK-020 remains failed/open. Stock-JAR Java and25 Python tests pass;
+  private normal-manager0.1.29.20261214.2 loaded on isolated185. UHD/A53 CAS,
+  readback/restoration and Arc default-false readback pass; both profile CAS
+  negative/platform guards are covered by unit tests. Missing self-update
+  inventory recorded UNKNOWN under the standing bootstrap exception. No
+  arbitrary setting/API controls or normal-playback MCP dependency. Evidence:
+  stock owner output/results/STOCK-020/handoff-20261214/RESULT.md.
+
 - [x] **MCP-GPU-DEVICE-001 - Typed Linux render-node commissioning** (2026-12-08).
   Normal-manager29/JAR87a332b2 and FFmpeg41/JAR23e5ec50 load on stock225.
   Independent idle, canonical128->129 and129->128->129 CAS/readback pass;

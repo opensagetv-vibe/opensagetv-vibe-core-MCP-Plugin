@@ -7,7 +7,7 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "output" / "opensagetv-vibe-core-MCP-Plugin-handoff.zip"
+OUTPUT = ROOT / '../../workspace/opensagetv-vibe-core-MCP-Plugin/output' / "opensagetv-vibe-core-MCP-Plugin-handoff.zip"
 EXCLUDED_PARTS = {".git", ".deps", ".venv", "artifacts", "build", "dist", "output", "__pycache__"}
 
 

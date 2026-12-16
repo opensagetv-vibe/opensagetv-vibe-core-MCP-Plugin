@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+python3 "${BASH_SOURCE[0]%/*}/workspace.py" > /dev/null
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 COMMAND="${1:-all}"
 if [[ $# -gt 0 ]]; then shift; fi

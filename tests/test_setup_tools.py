@@ -81,6 +81,20 @@ class SetupTools(unittest.TestCase):
         self.assertEqual(call.call_args.args, ('plugin.config_set', 'test'))
         self.assertEqual(call.call_args.kwargs['value'], 'nvenc')
 
+    def test_intel185_profiles_are_fixed_linux_settings(self):
+        call=Mock(return_value={});fn=self.tool('sage_ffmpeg_hardware_setting',call)
+        for setting in ('stdinctrl.intel185_uhd_open_gop_rate','stdinctrl.intel185_arc_open_gop_rate',
+                        'stdinctrl.intel185_completed_eof_loop'):
+            with self.assertRaises(ValueError):fn(setting,platform='windows')
+            with self.assertRaises(ValueError):fn(setting,'true','false',apply=True)
+            call.assert_not_called()
+            fn(setting,'true','false',apply=True,confirm=True,server='intel')
+            self.assertEqual(call.call_args.args,('plugin.config_set','intel'))
+            self.assertEqual(call.call_args.kwargs['setting'],setting)
+            call.reset_mock()
+        with self.assertRaises(ValueError):fn('stdinctrl.intel185_unknown_rate')
+        call.assert_not_called()
+
     def test_render_node_uses_linux_typed_cas_only(self):
         call=Mock(return_value={});fn=self.tool('sage_ffmpeg_hardware_setting',call)
         for params in ({'platform':'windows'}, {'value':'/dev/sda','expected':'/dev/dri/renderD128','apply':True,'confirm':True},

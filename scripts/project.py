@@ -15,11 +15,11 @@ import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / "build"
+BUILD = ROOT / '../../workspace/opensagetv-vibe-core-MCP-Plugin/tmp/build'
 CLASSES = BUILD / "classes"
 TEST_CLASSES = BUILD / "test-classes"
-DIST = ROOT / "dist"
-OUTPUT = ROOT / "output"
+DIST = ROOT / '../../workspace/opensagetv-vibe-core-MCP-Plugin/output/dist'
+OUTPUT = ROOT / '../../workspace/opensagetv-vibe-core-MCP-Plugin/output'
 
 
 def run(args: list[str], **kwargs) -> None:
@@ -49,7 +49,7 @@ def release_properties() -> dict[str, str]:
 
 def stock_jar() -> Path:
     explicit = os.environ.get("SAGETV_JAR", "").strip()
-    candidate = Path(explicit) if explicit else ROOT / ".deps" / "stock" / "Sage.jar"
+    candidate = Path(explicit) if explicit else ROOT / '../../workspace/opensagetv-vibe-core-MCP-Plugin/tmp/deps' / "stock" / "Sage.jar"
     candidate = candidate.resolve()
     if not candidate.is_file():
         raise RuntimeError("Unmodified stock Sage.jar is required through SAGETV_JAR or .deps/stock/Sage.jar")
