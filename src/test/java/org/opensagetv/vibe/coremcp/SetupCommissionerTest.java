@@ -12,7 +12,7 @@ public final class SetupCommissionerTest {
         final Object plugin = new Object();
         final Map<String, String> fields = new LinkedHashMap<>();
         File directory; String lineup = "", epg = "Idle", status = "Ready";
-        boolean busy, unknown, available = true, enabled = true, refuseSave, refuseSet, refuseCapture;
+        boolean busy, unknown, available = true, enabled = true, refuseSave, refuseSet, refuseCapture, missingCaptureDevices, missingMarkets;
         int writes;
         Api(File directory) { this.directory = directory;
             for (String key : new String[]{"provider.name", "provider.id", "xmltv.files", "xmltv.profile",
@@ -40,10 +40,10 @@ public final class SetupCommissionerTest {
                 case "ChangeVideoDirectory":
                     check(args[0].equals(directory) && args[2].equals("Leave Free") && args[3].equals(123456789L), "exact original/rule/size");
                     writes++; directory = (File)args[1]; return null;
-                case "GetCaptureDevices": return new String[]{"HDHR"};
+                case "GetCaptureDevices": return missingCaptureDevices ? null : new String[]{"HDHR"};
                 case "GetCaptureDeviceInputs": return new String[]{"HDHR Digital TV Tuner 3"};
                 case "GetLineupForCaptureDeviceInput": return lineup;
-                case "GetLocalMarketsFromEPGServer": return new String[]{"FTA_60177"};
+                case "GetLocalMarketsFromEPGServer": return missingMarkets ? null : new String[]{"FTA_60177"};
                 case "GetEPGUpdateState": return epg;
                 case "ConfigureInputForEPGDataLineup": writes++; if (refuseCapture) return false; lineup = (String)args[1]; return true;
                 case "ReleaseCaptureDeviceInput": writes++; lineup = ""; return null;
@@ -105,6 +105,14 @@ public final class SetupCommissionerTest {
             } catch (UnsupportedOperationException | java.nio.file.FileSystemException e) { /* non-Unix test host */ }
 
             Map<String, Object> capture = setup.captureInput(request("inspect")); api.epg = "Updating guide";
+            api.missingCaptureDevices = true;
+            try { setup.captureInput(request("inspect")); throw new AssertionError("Expected named capture inventory refusal"); }
+            catch (IllegalStateException expected) { check(expected.getMessage().contains("GetCaptureDevices"), "capture API name retained"); }
+            api.missingCaptureDevices = false;
+            api.missingMarkets = true;
+            try { setup.captureInput(request("inspect")); throw new AssertionError("Expected named lineup inventory refusal"); }
+            catch (IllegalStateException expected) { check(expected.getMessage().contains("GetLocalMarketsFromEPGServer"), "lineup API name retained"); }
+            api.missingMarkets = false;
             check(capture.get("checkpoint").equals(setup.captureInput(request("inspect")).get("checkpoint")), "EPG progress not a configuration race");
             Map<String, String> configure = write("configure", capture);
             configure.put("input", "HDHR Digital TV Tuner 3"); configure.put("lineup", "FTA_60177");

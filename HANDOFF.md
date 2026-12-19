@@ -1,5 +1,14 @@
 # Handoff
 
+## 2026-12-19 0.1.30 release candidate
+
+Version metadata now matches the bounded guide-refresh, capture-inventory and
+Intel WSL profile controls already tested as development builds on stock
+SageTV. `dev.cmd all` passes stock-JAR Java 8 compile, Java/Python tests,
+source validation and package generation. The final release package and exact
+GitHub head/CI still require publication verification; no new playback or
+Core capability is claimed by the version bump.
+
 ## 2026-12-16 source synchronization
 
 The bounded Python MCP hardware-setting adapter now exposes the same Linux-only

@@ -9,7 +9,7 @@ public final class GuideRecordingCommissionerTest {
     static class Api implements SetupCommissioner.Api {
         final Object channel=new Object(), airing=new Object(), media=new Object(), other=new Object();
         long start=System.currentTimeMillis()-60000, end=System.currentTimeMillis()+180000;
-        boolean recorded, busy, unknown, otherRecording, manual, visible=true; int recordCalls, stopCalls;
+        boolean recorded, busy, unknown, otherRecording, manual, visible=true; int recordCalls, stopCalls, visibilityWrites;
         public Object call(String name,Object... args) {
             switch(name) {
                 case "GetAllChannels": return new Object[]{channel};
@@ -19,6 +19,12 @@ public final class GuideRecordingCommissionerTest {
                 case "GetStationID": return 201;
                 case "GetAiringsOnChannelAtTime": return new Object[]{airing};
                 case "GetEPGUpdateState": return "Idle";
+                case "GetLocalMarketsFromEPGServer": return new String[]{"FTA_60177"};
+                case "GetChannelsOnLineup": return "FTA_60177".equals(args[0])?new Object[]{channel}:new Object[0];
+                case "GetChannelNumbersForLineup": return new String[]{"5.1"};
+                case "IsChannelViewableOnNumberOnLineup": return visible;
+                case "SetChannelViewabilityForChannelNumberOnLineup": visibilityWrites++;visible=(Boolean)args[3];return null;
+                case "RemoveUnusedLineups": if (!visible || visibilityWrites != 2) throw new AssertionError("Reconcile only after restoration"); return null;
                 case "GetAiringID": return 101;
                 case "GetAiringTitle": return "Test current programme";
                 case "GetAiringStartTime": return start;
@@ -47,6 +53,22 @@ public final class GuideRecordingCommissionerTest {
         String checkpoint=(String)((List<Map<String,Object>>)row.get("currentAirings")).get(0).get("checkpoint");
         reject(()->control.guide(-1,25));reject(()->control.guide(0,51));
         check(((List<?>)control.guide(1,1).get("channels")).isEmpty(),"pagination");
+        Map<String,String> refresh=request("inspect");refresh.put("lineup","FTA_60177");
+        Map<String,Object> inspected=control.refresh(refresh);
+        check(inspected.get("viewable").equals(true),"exact viewability inspection");
+        refresh.put("operation","request");refresh.put("request_id","aabbccddeeff00112233445566778899");
+        refresh.put("expected_checkpoint",(String)inspected.get("checkpoint"));
+        reject(()->control.refresh(refresh));
+        refresh.put("confirm","true");api.busy=true;reject(()->control.refresh(refresh));api.busy=false;
+        api.unknown=true;reject(()->control.refresh(refresh));api.unknown=false;
+        refresh.put("expected_checkpoint","stale");reject(()->control.refresh(refresh));
+        refresh.put("expected_checkpoint",(String)inspected.get("checkpoint"));
+        check(api.visibilityWrites==0,"failed guide requests never toggle visibility");
+        Map<String,Object> refreshed=control.refresh(refresh);
+        check(Boolean.TRUE.equals(refreshed.get("restored"))&&api.visible&&api.visibilityWrites==2,
+                "one toggle and immediate exact restoration");
+        check(control.refresh(refresh)==refreshed&&api.visibilityWrites==2,"duplicate refresh request never replays");
+        refresh.put("lineup","unadvertised");reject(()->control.refresh(refresh));
         Map<String,String> start=request("start");start.put("confirm","true");start.put("airing_id","101");start.put("expected_checkpoint",checkpoint);
         start.put("confirm","false");reject(()->control.recording(start));start.put("confirm","true");
         api.busy=true;reject(()->control.recording(start));api.busy=false;

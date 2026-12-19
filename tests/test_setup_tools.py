@@ -81,6 +81,23 @@ class SetupTools(unittest.TestCase):
         self.assertEqual(call.call_args.args, ('plugin.config_set', 'test'))
         self.assertEqual(call.call_args.kwargs['value'], 'nvenc')
 
+    def test_guide_refresh_requires_exact_lineup_checkpoint_and_confirmation(self):
+        call = Mock(return_value={'restored': True})
+        fn = self.tool('sage_guide_refresh', call)
+        fn('inspect', 'FTA_60177', server='lab')
+        call.assert_called_once_with('guide.refresh', 'lab', operation='inspect', lineup='FTA_60177',
+                                     expected_checkpoint='', request_id='', confirm=False)
+        call.reset_mock()
+        for params in ({'operation':'request','lineup':'FTA_60177'},
+                       {'operation':'shell','lineup':'FTA_60177'},
+                       {'operation':'request','lineup':'FTA_60177','confirm':True,'request_id':'a'*32,'expected_checkpoint':'wrong'},
+                       {'operation':'request','lineup':'FTA_60177','confirm':True,'request_id':'a'*32,'expected_checkpoint':'OTHER:201:5.1:true'}):
+            with self.assertRaises(ValueError): fn(**params)
+        call.assert_not_called()
+        fn('request','FTA_60177','FTA_60177:201:5.1:true','a'*32,True,'lab')
+        self.assertEqual(call.call_args.args,('guide.refresh','lab'))
+        self.assertEqual(call.call_args.kwargs['request_id'],'a'*32)
+
     def test_intel185_profiles_are_fixed_linux_settings(self):
         call=Mock(return_value={});fn=self.tool('sage_ffmpeg_hardware_setting',call)
         for setting in ('stdinctrl.intel185_uhd_open_gop_rate','stdinctrl.intel185_arc_open_gop_rate',

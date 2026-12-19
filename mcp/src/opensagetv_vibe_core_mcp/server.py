@@ -82,6 +82,23 @@ def sage_guide_current(offset: int = 0, limit: int = 25, server: str = "") -> di
 
 
 @mcp.tool()
+def sage_guide_refresh(operation: str = "inspect", lineup: str = "", expected_checkpoint: str = "",
+                       request_id: str = "", confirm: bool = False, server: str = "") -> dict[str, Any]:
+    """Inspect or request one stock guide update with a restored lineup visibility toggle.
+
+    Request requires an advertised lineup, fresh checkpoint and unique ID.
+    Acceptance does not prove that the asynchronous XMLTV import succeeded.
+    """
+    if operation not in ("inspect", "request") or type(confirm) is not bool or not lineup or len(lineup) > 128:
+        raise ValueError("Exact lineup and bounded operation required")
+    if operation == "request" and (not confirm or not re.fullmatch(re.escape(lineup) + r":[0-9]+:[A-Za-z0-9.-]+:true", expected_checkpoint)
+                                   or not re.fullmatch(r"[a-f0-9]{32}", request_id)):
+        raise ValueError("Confirmed checkpoint and unique request ID required")
+    return _call("guide.refresh", server, operation=operation, lineup=lineup,
+                 expected_checkpoint=expected_checkpoint, request_id=request_id, confirm=confirm)
+
+
+@mcp.tool()
 def sage_test_recording(operation: str = "status", job_id: str = "", airing_id: int = 0,
                          expected_checkpoint: str = "", confirm: bool = False, server: str = "") -> dict[str, Any]:
     """Start/status/stop only an explicit current test recording owned by this bridge.

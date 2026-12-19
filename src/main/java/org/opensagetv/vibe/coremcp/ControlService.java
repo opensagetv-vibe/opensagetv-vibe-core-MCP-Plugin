@@ -27,7 +27,7 @@ final class ControlService {
                     "DVD Next Chapter", "DVD Prev Chapter",
                     "DVD Audio Change", "DVD Subtitle Change", "DVD Subtitle Toggle", "DVD Angle Change")));
     private static final List<String> ACTIONS = Collections.unmodifiableList(Arrays.asList(
-            "capabilities", "server.activity", "setup.xmltv", "setup.recording_directory", "setup.capture_input", "guide.current", "recording.test", "ui.list", "ui.state", "ui.command",
+            "capabilities", "server.activity", "setup.xmltv", "setup.recording_directory", "setup.capture_input", "guide.current", "guide.refresh", "recording.test", "ui.list", "ui.state", "ui.command",
             "media.resolve_exact_path", "media.watch", "media.seek", "media.control",
             "media.clear_watched", "channel.tune", "captions.get", "captions.set", "captions.trace",
             "library.add_import_path", "library.remove_import_path", "library.scan", "diagnostics.snapshot", "diagnostics.threads",
@@ -82,6 +82,7 @@ final class ControlService {
         else if ("guide.current".equals(action)) result = guideCommissioner.guide(
                 Integer.parseInt(request.containsKey("offset") ? request.get("offset") : "0"),
                 Integer.parseInt(request.containsKey("limit") ? request.get("limit") : "25"));
+        else if ("guide.refresh".equals(action)) result = guideCommissioner.refresh(request);
         else if ("recording.test".equals(action)) result = guideCommissioner.recording(request);
         else if ("plugin.hardware_test".equals(action)) result = pluginCaptionSettings.hardwareTest(request);
         else if ("diagnostics.threads".equals(action)) result = JvmThreadSnapshot.capture();

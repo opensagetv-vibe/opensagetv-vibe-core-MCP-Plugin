@@ -1,5 +1,11 @@
 # Tasks
 
+- [ ] **MCP-RELEASE-030 — publish 0.1.30 beta.** Verify the versioned stock-JAR
+  package and exact-head CI, publish the GitHub prerelease and SageTV plugin
+  catalog entry, then independently verify downloaded bytes and catalog
+  metadata. Development `.185` guide/manager evidence retains its exact scope;
+  no normal playback or stock-Core change is implied.
+
 PUBLISH-002 (Web owner),2026-12-09: explicit publication approval enables the
 0.1.29 beta package. Stock-JAR build, bounded Java/Python control tests and
 package validation precede exact-head CI and catalog publication. Existing
@@ -54,6 +60,33 @@ MCP-ADAPT-TEST-001 control qualification is recorded in the ledger. Parent
 ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
 
 ## Checklist change ledger
+
+- [x] **MCP-GUIDE-REFRESH-001 — bounded public-API guide refresh, 2026-12-17.**
+  Exact advertised lineup, fresh checkpoint, unique request ID, idle guard
+  and confirmation are required. The bridge temporarily toggles one
+  channel's viewability, restores it, and invokes stock
+  `RemoveUnusedLineups`; it does not expose arbitrary Sage expressions or
+  claim asynchronous import success from command acceptance. The first
+  implementation without `RemoveUnusedLineups` was observed not to import.
+  The corrected development build was installed through SageTV's plugin
+  manager on isolated stock `.185`, and the resulting XMLTV log independently
+  reported 1/1 successful feed imports and 107 logo files. The WSL logo DNS
+  issue needed a test-lab IPv4 JVM setting; the next unforced daily run
+  remains parent STOCK-020 work. Stock-JAR Java/Python/package suite passed,
+  and installed stock protected hashes passed 20/20. Evidence:
+  `workspace/sagetvopen-sagetv-server-java11-gpu/output/results/STOCK-020/AMD185_GUIDE_LIVE_FINAL_20261217.md`.
+
+- [x] **MCP-AMD185-CAPTURE-001 — named public capture-inventory diagnostic
+  (2026-12-17).** `setup.capture_input` now names the exact missing stock API
+  instead of a generic bounded-inventory error. Stock-JAR Java and 25 Python
+  tests pass; development `0.1.29.20261217.1` was installed via SageTV's
+  manager on isolated stock `.185`. The self-update stopped its old listener,
+  so the authorized single container bootstrap recorded immediate activity
+  UNKNOWN, then verified the loaded version and stock protected files 20/20.
+  The missing API was `GetLocalMarketsFromEPGServer`; installing/enabling the
+  optional XMLTV plugin restored `XMLTV Lineup`. Capture inputs still read
+  empty, so no genuine live/growing gate is claimed. Evidence: stock owner
+  `output/results/STOCK-020/AMD185_WEB_CAPTION_20261217.md`.
 
 - [x] **MCP-INTEL185-PROFILES-001** — bounded controls complete2026-12-14.
   Parent STOCK-020 remains failed/open. Stock-JAR Java and25 Python tests pass;

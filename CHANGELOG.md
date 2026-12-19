@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.30 beta release candidate (2026-12-19)
+
+- Add bounded public-API guide refresh with exact lineup, checkpoint,
+  confirmation and independent activity guards. A stock `.185` development
+  install imported its configured feed and 107 logos after the correction.
+- Report the precise missing capture-inventory API and expose only the fixed
+  Linux Intel WSL profile controls already accepted by the Java bridge.
+- Revalidate stock-JAR Java 8 compilation, Java/Python controls and the
+  versioned plugin package. MCP remains optional for normal playback.
+
 ## 0.1.29 beta release preparation (2026-12-09)
 
 - Publish bounded general plugin-manager, setup/guide/recording, hardware-test,

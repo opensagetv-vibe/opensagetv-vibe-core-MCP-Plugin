@@ -102,8 +102,8 @@ final class SetupCommissioner {
         confirmIdle(request, before);
         String input = required(request, "input");
         boolean found = false;
-        for (Object device : array(api.call("GetCaptureDevices")))
-            for (Object candidate : array(api.call("GetCaptureDeviceInputs", device)))
+        for (Object device : captureArray("GetCaptureDevices", api.call("GetCaptureDevices")))
+            for (Object candidate : captureArray("GetCaptureDeviceInputs", api.call("GetCaptureDeviceInputs", device)))
                 found |= input.equals(candidate);
         if (!found) throw new IllegalArgumentException("Exact discovered capture input required");
         String prior = string(api.call("GetLineupForCaptureDeviceInput", input));
@@ -116,7 +116,7 @@ final class SetupCommissioner {
         } else {
             String lineup = required(request, "lineup");
             if (!prior.isEmpty()) throw new IllegalStateException("Do not overwrite an existing source; release explicitly first");
-            if (!Arrays.asList(array(api.call("GetLocalMarketsFromEPGServer"))).contains(lineup))
+            if (!Arrays.asList(captureArray("GetLocalMarketsFromEPGServer", api.call("GetLocalMarketsFromEPGServer"))).contains(lineup))
                 throw new IllegalArgumentException("Exact advertised local lineup required");
             // A writable recording store must be configured before enabling a source.
             Object[] directories = array(api.call("GetVideoDirectories"));
@@ -172,12 +172,12 @@ final class SetupCommissioner {
     }
     private Map<String, Object> captureState() {
         List<String> rows = new ArrayList<>();
-        for (Object device : array(api.call("GetCaptureDevices")))
-            for (Object input : array(api.call("GetCaptureDeviceInputs", device)))
+        for (Object device : captureArray("GetCaptureDevices", api.call("GetCaptureDevices")))
+            for (Object input : captureArray("GetCaptureDeviceInputs", api.call("GetCaptureDeviceInputs", device)))
                 rows.add(string(input) + "\n" + string(api.call("GetLineupForCaptureDeviceInput", input)));
         Collections.sort(rows);
         List<String> lineups = new ArrayList<>();
-        for (Object lineup : array(api.call("GetLocalMarketsFromEPGServer"))) lineups.add(string(lineup));
+        for (Object lineup : captureArray("GetLocalMarketsFromEPGServer", api.call("GetLocalMarketsFromEPGServer"))) lineups.add(string(lineup));
         Collections.sort(lineups);
         Map<String, Object> result = new LinkedHashMap<>(); result.put("inputs", rows); result.put("lineups", lineups);
         checkpoint(result);
@@ -231,6 +231,11 @@ final class SetupCommissioner {
     private static Object[] array(Object value) {
         if (!(value instanceof Object[]) || ((Object[])value).length > 512)
             throw new IllegalStateException("Bounded public inventory unavailable");
+        return (Object[])value;
+    }
+    private static Object[] captureArray(String apiName, Object value) {
+        if (!(value instanceof Object[]) || ((Object[])value).length > 512)
+            throw new IllegalStateException("Bounded public inventory unavailable: " + apiName);
         return (Object[])value;
     }
     private static void checkpoint(Map<String, Object> state) {
