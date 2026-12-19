@@ -1,13 +1,16 @@
 # Handoff
 
-## 2026-12-19 0.1.30 release candidate
+## 2026-12-19 0.1.30 beta publication
 
 Version metadata now matches the bounded guide-refresh, capture-inventory and
 Intel WSL profile controls already tested as development builds on stock
 SageTV. `dev.cmd all` passes stock-JAR Java 8 compile, Java/Python tests,
-source validation and package generation. The final release package and exact
-GitHub head/CI still require publication verification; no new playback or
-Core capability is claimed by the version bump.
+source validation and package generation. Exact-head CI passed at `29df750`.
+The [0.1.30 beta](https://github.com/opensagetv-vibe/opensagetv-vibe-core-MCP-Plugin/releases/tag/v0.1.30)
+has three independently downloaded SHA-256-verified assets. The matching
+[SageTV catalog PR143](https://github.com/OpenSageTV/sagetv-plugin-repo/pull/143)
+passed its validation; maintainer merge and aggregation remain external. No
+new playback or Core capability is claimed by the version bump.
 
 ## 2026-12-16 source synchronization
 

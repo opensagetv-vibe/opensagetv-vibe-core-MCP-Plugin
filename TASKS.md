@@ -1,11 +1,5 @@
 # Tasks
 
-- [ ] **MCP-RELEASE-030 — publish 0.1.30 beta.** Verify the versioned stock-JAR
-  package and exact-head CI, publish the GitHub prerelease and SageTV plugin
-  catalog entry, then independently verify downloaded bytes and catalog
-  metadata. Development `.185` guide/manager evidence retains its exact scope;
-  no normal playback or stock-Core change is implied.
-
 PUBLISH-002 (Web owner),2026-12-09: explicit publication approval enables the
 0.1.29 beta package. Stock-JAR build, bounded Java/Python control tests and
 package validation precede exact-head CI and catalog publication. Existing
@@ -60,6 +54,15 @@ MCP-ADAPT-TEST-001 control qualification is recorded in the ledger. Parent
 ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
 
 ## Checklist change ledger
+
+- [x] **MCP-RELEASE-030 — 0.1.30 beta published, catalog update submitted
+  (2026-12-19).** Exact-head `29df750` CI, stock-JAR Java 8 compile, Java/Python
+  tests and deterministic package pass. GitHub prerelease assets were
+  independently downloaded and SHA-256 verified. SageTV plugin catalog PR143
+  changes only the version, ZIP URL and MD5; its validation passes. Upstream
+  merge/aggregation remains external and is not claimed. Development `.185`
+  guide/manager evidence retains its exact scope; no normal playback or
+  stock-Core change is implied.
 
 - [x] **MCP-GUIDE-REFRESH-001 — bounded public-API guide refresh, 2026-12-17.**
   Exact advertised lineup, fresh checkpoint, unique request ID, idle guard
