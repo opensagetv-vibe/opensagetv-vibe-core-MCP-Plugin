@@ -60,7 +60,7 @@ ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
   tests and deterministic package pass. GitHub prerelease assets were
   independently downloaded and SHA-256 verified. SageTV plugin catalog PR143
   changes only the version, ZIP URL and MD5; its validation passes. Upstream
-  merge/aggregation remains external and is not claimed. Development `.185`
+  merge and generated-catalog aggregation passed. Development `.185`
   guide/manager evidence retains its exact scope; no normal playback or
   stock-Core change is implied.
 
