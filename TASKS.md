@@ -1,10 +1,5 @@
 # Tasks
 
-- [ ] **MCP-RELEASE-031 — publish the qualified 0.1.31 manager-control update.**
-  Run the affected source/package checks, private-email audit and exact-head
-  CI; publish matching repository release and SageTV catalog entry. The
-  physical uninstall fixture passed on stock Linux `.232` and Windows `.185`.
-
 PUBLISH-002 (Web owner),2026-12-09: explicit publication approval enables the
 0.1.29 beta package. Stock-JAR build, bounded Java/Python control tests and
 package validation precede exact-head CI and catalog publication. Existing
@@ -59,6 +54,16 @@ MCP-ADAPT-TEST-001 control qualification is recorded in the ledger. Parent
 ADAPT-001 and consumer automatic-pressure gates remain in their own projects.
 
 ## Checklist change ledger
+
+- [x] **MCP-RELEASE-031 — 0.1.31 beta and SageTV catalog published,
+  2026-12-24.** Stock-JAR Java 8 compile, 12 Java and 27 Python tests,
+  deterministic package, private-email audit, exact-head source CI and
+  independently downloaded release ZIP/XML hashes passed. The stock
+  Linux/Windows install/uninstall fixture passed; catalog PR154 validation
+  and the merged catalog build passed. Both servers have the identical
+  development JAR loaded; the published release is `v0.1.31`. The FFmpeg
+  STVI dependency guard and subsequent user-requested STVI removal were
+  separate checks, not a main-FFmpeg uninstall pass.
 
 - [x] **MCP-PLUGIN-REMOVE-001 — bounded stock plugin-manager uninstall,
   2026-12-24.** Exact installed-version and confirmation, idle/dependency
