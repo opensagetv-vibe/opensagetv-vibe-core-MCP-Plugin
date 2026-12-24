@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.31 beta release candidate (2026-12-24)
+
+- Add bounded `plugin.uninstall` and status polling through stock SageTV's
+  `UninstallPlugin`, with confirmation, exact installed version, idle and
+  dependent-plugin guards. The MCP bridge cannot remove itself.
+- Preserve an in-flight or completed removal job for uncertain-request retry;
+  after a genuine reinstall of the same version, allow a new removal job.
+- Verify disposable stock-manager install/uninstall on Linux `.232` and native
+  Windows `.185`; both correctly refuse FFmpeg removal while its STVI depends
+  on it. Stock Core files remain unchanged. Normal playback does not depend
+  on MCP.
+
 ## 0.1.30 beta release candidate (2026-12-19)
 
 - Add bounded public-API guide refresh with exact lineup, checkpoint,

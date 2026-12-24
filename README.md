@@ -78,6 +78,16 @@ are supported, not a Vibe-only allowlist. No STV navigation is needed for server
 plugins. STVI activation requires its exact isolated connected UI, but no
 screenshots or UI navigation. Pending restart is reported, never executed.
 
+Version 0.1.31 adds `sage_plugin_uninstall(plugin_id,
+expected_installed_version, confirm=True)` and
+`sage_plugin_uninstall_status(job_id)`. Removal uses the stock plugin manager
+and requires an idle server. It refuses installed dependents and self-removal;
+poll a returned job rather than resubmitting after a timeout. A `RESTART`
+result is pending state, not permission to restart or proof that classes have
+reloaded. The disposable install/uninstall fixture passed on stock Linux and
+Windows; removing the main FFmpeg plugin with its STVI installed was correctly
+refused.
+
 Local bundles must have normal SageTV plugin XML and ZIP packages registered
 by the administrator in `SageTVPluginsDev.xml`, or `SageTVPluginsDev.d` with
 developer mode enabled. Stock SageTV merges those with repository entries;

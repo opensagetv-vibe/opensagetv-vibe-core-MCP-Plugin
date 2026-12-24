@@ -12,6 +12,8 @@ final class PluginInstaller {
     private final CompanionSettings.Api api;
     private final Map<String,Job> jobs=new LinkedHashMap<String,Job>();
     private Job active;
+    private final Map<String,RemovalJob> removals=new LinkedHashMap<String,RemovalJob>();
+    private RemovalJob activeRemoval;
     private static final Set<String> TYPES=new HashSet<String>(Arrays.asList(
         "Standard","STVI","STV","Library","Theme","Images"));
     private static final class Job {
@@ -21,6 +23,15 @@ final class PluginInstaller {
         boolean restart,enabled,reloaded;
         Job(String plugin,String version,String context,String checkpoint,boolean activate){
             this.plugin=plugin;this.version=version;this.context=context;this.checkpoint=checkpoint;this.activate=activate;
+        }
+        boolean terminal(){return Arrays.asList("complete","restart_required","failed").contains(phase);}
+    }
+    private static final class RemovalJob {
+        final String id=UUID.randomUUID().toString().replace("-",""),plugin,version,context;
+        String phase="queued",result="",failure="";
+        boolean restart;
+        RemovalJob(String plugin,String version,String context){
+            this.plugin=plugin;this.version=version;this.context=context;
         }
         boolean terminal(){return Arrays.asList("complete","restart_required","failed").contains(phase);}
     }
@@ -137,6 +148,8 @@ final class PluginInstaller {
         // Repeated start/status after an HTTP timeout cannot reinstall a package.
         for(Job j:jobs.values())if(j.plugin.equalsIgnoreCase(plugin)&&j.version.equals(expected)&&j.checkpoint.equals(checkpoint)&&j.context.equals(context)&&j.activate==activate)return snapshot(j);
         if(active!=null&&!active.terminal())throw new IllegalStateException("Another plugin installation is active");
+        if(activeRemoval!=null&&!activeRemoval.terminal())throw new IllegalStateException("Another plugin removal is active");
+        if(activeRemoval!=null&&activeRemoval.restart)throw new IllegalStateException("Prior removal requires restart; verify it before another install");
         if(active!=null&&active.restart)throw new IllegalStateException("Prior installation requires restart; verify it before another install");
         if(jobs.size()>=64)throw new IllegalStateException("Installation history full; restart/verify before continuing");
         verify(plugin,expected,checkpoint,context);idle(context);
@@ -185,6 +198,79 @@ final class PluginInstaller {
     synchronized Map<String,Object> status(String jobId){
         if(jobId==null||!jobId.matches("[0-9a-f]{32}")||!jobs.containsKey(jobId))throw new IllegalArgumentException("Unknown install job; inspect installed state after restart");
         return snapshot(jobs.get(jobId));
+    }
+    /** Stock-plugin-manager removal only. Installed dependents and the bridge itself are protected. */
+    synchronized Map<String,Object> startUninstall(String plugin,String expected,String context,boolean confirm){
+        id(plugin);version(expected);context(context);
+        if(!confirm)throw new IllegalArgumentException("Confirmed installed-version checkpoint required");
+        if("OpenSageTVVibeCoreMCPPlugin".equalsIgnoreCase(plugin))
+            throw new IllegalArgumentException("Cannot remove the active control bridge");
+        for(RemovalJob job:removals.values())if(job.plugin.equalsIgnoreCase(plugin)&&job.version.equals(expected)&&job.context.equals(context)){
+            // A retry of a completed removal is idempotent only while the
+            // plugin remains absent. Reinstallation starts a new lifecycle.
+            if(!"complete".equals(job.phase)||installed(plugin)==null)return removalSnapshot(job);
+        }
+        if(active!=null&&!active.terminal())throw new IllegalStateException("Plugin installation is active");
+        if(active!=null&&active.restart)throw new IllegalStateException("Prior installation requires restart; verify it before removal");
+        if(activeRemoval!=null&&!activeRemoval.terminal())throw new IllegalStateException("Another plugin removal is active");
+        if(activeRemoval!=null&&activeRemoval.restart)throw new IllegalStateException("Prior removal requires restart; verify it before another removal");
+        if(removals.size()>=64)throw new IllegalStateException("Removal history full; verify installed state after restart");
+        verifyRemoval(plugin,expected,context);idle(context);
+        RemovalJob job=new RemovalJob(plugin,expected,context);removals.put(job.id,job);activeRemoval=job;
+        Thread worker=new Thread(()->runRemoval(job),"Vibe-plugin-removal");worker.setDaemon(true);worker.start();
+        return removalSnapshot(job);
+    }
+    private Object verifyRemoval(String plugin,String expected,String context){
+        Object value=installed(plugin);
+        if(value==null)throw new IllegalStateException("Plugin is not installed; inspect before retry");
+        Map<String,Object> meta=metadata(value,plugin);
+        if(!expected.equals(meta.get("version")))throw new IllegalStateException("Installed version changed; inspect again");
+        for(Object other:array(api.global("GetInstalledPlugins"),"Installed inventory")){
+            String otherId=id(text(api.global("GetPluginIdentifier",other),256));
+            if(otherId.equalsIgnoreCase(plugin))continue;
+            for(Object dependency:array(api.global("GetPluginDependencies",other),"Dependencies")){
+                String item=text(dependency,512);
+                if(item.regionMatches(true,0,"Plugin: ",0,8)){
+                    String remainder=item.substring(8);
+                    if(remainder.equalsIgnoreCase(plugin)||remainder.regionMatches(true,0,plugin+" ",0,plugin.length()+1))
+                        throw new IllegalStateException("Installed dependent plugin blocks removal: "+otherId);
+                }
+            }
+        }
+        return value;
+    }
+    private void runRemoval(RemovalJob job){
+        try{
+            Object value=verifyRemoval(job.plugin,job.version,job.context);idle(job.context);
+            synchronized(this){job.phase="removing";}
+            Object result=scoped(job.context,"UninstallPlugin",value);
+            if(!("OK".equals(result)||"RESTART".equals(result)))
+                throw new IllegalStateException("Stock plugin manager: "+String.valueOf(result));
+            synchronized(this){job.result=(String)result;job.restart="RESTART".equals(result);}
+            if(!job.restart&&installed(job.plugin)!=null)
+                throw new IllegalStateException("Installed plugin still present after uninstall");
+            synchronized(this){
+                job.phase=job.restart?"restart_required":"complete";
+                if(!job.restart){jobs.clear();active=null;}
+            }
+        }catch(Exception failure){synchronized(this){
+            job.failure=failure.getClass().getSimpleName()+": "+String.valueOf(failure.getMessage());
+            if(job.failure.length()>1024)job.failure=job.failure.substring(0,1024);
+            job.phase="failed";
+        }}
+    }
+    synchronized Map<String,Object> uninstallStatus(String jobId){
+        if(jobId==null||!jobId.matches("[0-9a-f]{32}")||!removals.containsKey(jobId))
+            throw new IllegalArgumentException("Unknown uninstall job; inspect installed state after restart");
+        return removalSnapshot(removals.get(jobId));
+    }
+    private Map<String,Object> removalSnapshot(RemovalJob job){
+        Map<String,Object> out=new LinkedHashMap<String,Object>();
+        out.put("jobId",job.id);out.put("pluginId",job.plugin);out.put("version",job.version);
+        out.put("phase",job.phase);out.put("terminal",job.terminal());out.put("uninstallResult",job.result);
+        out.put("restartRequired",job.restart);out.put("restarted",false);
+        if(!job.failure.isEmpty())out.put("error",job.failure);
+        return out;
     }
     private Map<String,Object> snapshot(Job job){
         Map<String,Object> out=new LinkedHashMap<String,Object>();out.put("jobId",job.id);out.put("pluginId",job.plugin);out.put("version",job.version);

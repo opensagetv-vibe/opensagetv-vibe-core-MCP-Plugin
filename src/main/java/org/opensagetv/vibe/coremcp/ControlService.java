@@ -33,7 +33,7 @@ final class ControlService {
             "library.add_import_path", "library.remove_import_path", "library.scan", "diagnostics.snapshot", "diagnostics.threads",
             "plugin.config_get", "plugin.config_set", "plugin.lifecycle", "plugin.dvd_fail_process",
             "plugin.commission_available", "plugin.commission_install", "plugin.bitrate_test", "plugin.adaptive_test", "plugin.hardware_test",
-            "plugin.catalog", "plugin.inspect", "plugin.install", "plugin.install_status",
+            "plugin.catalog", "plugin.inspect", "plugin.install", "plugin.install_status", "plugin.uninstall", "plugin.uninstall_status",
             "companion.config_get", "companion.config_set", "companion.dvd_hook", "companion.ts_hook",
             "companion.dvd_intent", "companion.dvd_bookmark", "companion.metadata_review", "companion.metadata_get",
             "companion.available", "companion.status", "companion.install"));
@@ -116,6 +116,10 @@ final class ControlService {
             required(request,"expected_version"),required(request,"catalog_checkpoint"),
             request.containsKey("context")?request.get("context"):"",bool(request,"activate",true),bool(request,"confirm",false));
         else if("plugin.install_status".equals(action)) result=pluginInstaller.status(required(request,"job_id"));
+        else if("plugin.uninstall".equals(action)) result=pluginInstaller.startUninstall(required(request,"plugin_id"),
+            required(request,"expected_installed_version"),request.containsKey("context")?request.get("context"):"",
+            bool(request,"confirm",false));
+        else if("plugin.uninstall_status".equals(action)) result=pluginInstaller.uninstallStatus(required(request,"job_id"));
         else if("plugin.bitrate_test".equals(action)){
             result=map();result.put("status",pluginCaptionSettings.bitrateTest(
                 required(request,"plugin_id"),bool(request,"start",false),bool(request,"confirm",false)));

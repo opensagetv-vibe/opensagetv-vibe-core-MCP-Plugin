@@ -327,6 +327,36 @@ def sage_plugin_install_status(job_id: str, server: str = "") -> dict[str, Any]:
 
 
 @mcp.tool()
+def sage_plugin_uninstall(plugin_id: str, expected_installed_version: str,
+                          context: str = "", confirm: bool = False,
+                          server: str = "") -> dict[str, Any]:
+    """Remove an idle, unneeded plugin through SageTV's stock plugin manager.
+
+    Requires the exact installed-version checkpoint, confirmation and no
+    recordings/other clients. Installed dependents and this control bridge are
+    protected. Poll sage_plugin_uninstall_status; a pending restart is never
+    performed automatically. After a bridge restart, inspect installed state.
+    """
+    if (confirm is not True or not isinstance(plugin_id, str)
+            or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_. -]{0,255}", plugin_id)
+            or not isinstance(expected_installed_version, str)
+            or not re.fullmatch(r"[0-9]{1,10}(?:\.[0-9]{1,10}){0,10}", expected_installed_version)
+            or not isinstance(context, str) or len(context) > 160):
+        raise ValueError("Confirmed exact installed plugin/version required")
+    return _call("plugin.uninstall", server, plugin_id=plugin_id,
+                 expected_installed_version=expected_installed_version,
+                 context=context, confirm=True)
+
+
+@mcp.tool()
+def sage_plugin_uninstall_status(job_id: str, server: str = "") -> dict[str, Any]:
+    """Read an uninstall job without replaying its mutation; unknown jobs are errors."""
+    if not isinstance(job_id, str) or not re.fullmatch(r"[0-9a-f]{32}", job_id):
+        raise ValueError("Exact uninstall job ID required")
+    return _call("plugin.uninstall_status", server, job_id=job_id)
+
+
+@mcp.tool()
 def sage_companion_status(server: str = "") -> dict[str, Any]:
     """Read the fixed Client Extension's installed version and enabled state."""
     return _call("companion.status", server)

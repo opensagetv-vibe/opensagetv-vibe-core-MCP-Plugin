@@ -55,5 +55,23 @@ class PluginInstallerTools(unittest.TestCase):
         call.side_effect=RuntimeError("Unknown install job")
         with self.assertRaises(RuntimeError):self.tool("sage_plugin_install_status",call)("b"*32)
 
+    def test_uninstall_requires_confirmation_and_exact_version(self):
+        call=Mock(return_value={"jobId":"c"*32,"phase":"removing"})
+        uninstall=self.tool("sage_plugin_uninstall",call)
+        for values in ({"confirm":False},{"confirm":1},{"expected_installed_version":"v1.0"},
+                       {"plugin_id":"../invalid"},{"context":None}):
+            args=dict(plugin_id="local-plugin",expected_installed_version="1.2.3",confirm=True)
+            args.update(values)
+            with self.assertRaises(ValueError):uninstall(**args)
+        call.assert_not_called()
+        result=uninstall("local-plugin","1.2.3",confirm=True,server="test")
+        self.assertEqual(result["phase"],"removing")
+        call.assert_called_once_with("plugin.uninstall","test",plugin_id="local-plugin",
+                                     expected_installed_version="1.2.3",context="",confirm=True)
+        call.reset_mock()
+        self.tool("sage_plugin_uninstall_status",call)("c"*32,server="test")
+        call.assert_called_once_with("plugin.uninstall_status","test",job_id="c"*32)
+        with self.assertRaises(ValueError):self.tool("sage_plugin_uninstall_status",call)("invalid")
+
 
 if __name__=="__main__":unittest.main()
